@@ -388,6 +388,25 @@
 - 与本 idea 的关系：可借用的技术（无源性柔顺护盾 + 严格的因果反事实归因评测）
 - 核对人与日期：Gemini，2026-12-06
 
+### TactileReflex（2026）
+
+- 标题：TactileReflex: Noise-Statistics-Driven Vision-Tactile Reflex Control for Force-Sensitive Manipulation
+- 作者 / 机构：Ziyan Feng, Yulong Fu, Zheng Li, Yuxin He, Jieji Ren, Yudong Zhong, Lujia Wang, Jinni Zhou, Qiang Nie；香港科技大学（广州）、上海交通大学
+- 发表处：IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026（arXiv:2605.23568）
+- 链接：https://arxiv.org/abs/2605.23568 ；代码：未公开（项目页 https://shayfeng.github.io/TactileReflex/ ）
+- 核对深度：全文
+- 一句话：通过 2 分钟静态噪声统计标定自动导出阈值，从双指视触觉图像提取剪切强度、接触强度与压力中心三个可解释物理代理量，以 12 Hz 三通道反射安全层即插即用保护易变形薄壁容器不滑落且不永久压扁。
+- 输入模态：触觉（双指视触觉图像，提取剪切强度、接触强度与压力中心代理量）
+- 力信号的用法：实时闭环反射控制（不依赖外部力校准或端到端黑盒训练，直接用噪声分位数阈值驱动力保护/防滑/失重减力三通道，可作底层透明安全层挂于高层 VLA 之下）
+- 是否有显式的形变或物体物理状态表征：无构件全局形变场，但显式提取可解释接触代理量以施加透明防永久形变安全边界
+- 对象与任务：极易变形透明薄壁容器（0.3–0.5 mm 壁厚一次性塑料杯动态倒水与跨材质抓持防压扁）
+- 实验平台：真机机械臂 + 双视触觉传感器
+- 解决的难点：指出端到端黑盒策略缺少可解释中间量而无法施加透明安全边界，以噪声统计驱动的可解释反射层在极窄力裕度下同时兼顾防滑与防压溃
+- 留下的局限：面向局部夹持防压扁的 12 Hz 底层反射安全层，不具备高层装配运动规划或构件远端弯曲变形感知能力
+- 关键数字：仅完整三通道反射控制能阻止不可逆容器变形（**5/5** 成功 vs 局部通道最多 **1/5**）；动态倒水任务中定力基线 **0/10** 全败，TactileReflex 跨两种水量达 **9/10** 成功（Abstract、Sec. V）
+- 与本 idea 的关系：可借用的技术 / 强支撑论据（直接论述“端到端策略无显式可解释中间状态难以施加透明形变安全上界”）
+- 核对人与日期：Gemini，2026-12-06
+
 ### ForceFlow（2026）
 
 - 标题：ForceFlow: Learning to Feel and Act via Contact-Driven Flow Matching
