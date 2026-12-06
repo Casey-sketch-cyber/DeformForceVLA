@@ -173,14 +173,14 @@
 - 与本 idea 的关系：极具潜力的替代仿真器候选（在 Table I 中直接对比了 SOFA、Isaac Sim、Newton、Genesis、MuJoCo 的全部关键维度）
 - 核对人与日期：Gemini，2026-12-06
 
-### Isaac Lab（2025） & Orbit（2023）
+### Isaac Lab（2025）
 
-- 标题：Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning（前身：Orbit, RA-L 2023）
+- 标题：Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning
 - 作者 / 机构：NVIDIA（Mayank Mittal, Pascal Roth 等）；NVIDIA、ETH Zurich、多伦多大学
-- 发表处：arXiv:2511.04831（2025-11，技术报告）；前身 Orbit 发于 IEEE RA-L, Vol. 8, No. 6（2023）
+- 发表处：arXiv:2511.04831（2025-11，技术报告）
 - 链接：https://arxiv.org/abs/2511.04831 ；代码：https://github.com/isaac-sim/IsaacLab
-- 核对深度：全文（Isaac Lab）/ 仅摘要（Orbit）
-- 一句话：Isaac Gym 的官方继任者，基于 OpenUSD + PhysX 5 + RTX 光追构建全 GPU 原生多模态机器人学习框架，原生支持刚体、布料与 FEM 软体、6D 力/力矩传感器仿真、多频异步传感与遥操作，并正对接可微 GPU 引擎 Newton。
+- 核对深度：全文
+- 一句话：Isaac Gym 与 Orbit 的官方继任者，基于 OpenUSD + PhysX 5 + RTX 光追构建全 GPU 原生多模态机器人学习框架，原生支持刚体、布料与 FEM 软体、6D 力/力矩传感器仿真、多频异步传感与遥操作，并正对接可微 GPU 引擎 Newton。
 - 输入模态：RGB（RTX / Tiled-Camera）、深度、分割、本体状态、过滤接触力与 6D F/T 载荷单元仿真
 - 力信号的用法：原生支持模拟 6 轴 F/T 传感器与过滤接触报告，支持延迟 PD 与自定义执行器模型缩小动力学 sim-to-real 鸿沟
 - 是否有显式的形变或物体物理状态表征：PhysX 5 支持导出四面体 FEM 软体节点状态
@@ -188,8 +188,27 @@
 - 实验平台：全 GPU 仿真（支持单卡消费级 5090 至多节点数据中心）
 - 解决的难点：彻底消除 CPU-GPU 数据搬运瓶颈，以统一 OpenUSD 与 OmniPhysics Tensor API 打通 RL、IL 与合成数据生成
 - 留下的局限：PhysX 5 运行时无法动态改网格尺度/碰撞体类型，且 `SimuGuard`（2026）暴露其薄壁接触默认阈值存在严重误穿透弹飞隐患；FEM 软体精度与高速薄壁结构力学校验仍需对标解析解/专业 FEM
-- 关键数字：基于 Isaac Sim 构建，前身 Orbit 内置 16 平台/4 传感/20+ 任务；Isaac Lab 通过 Tiled-Camera 与 Direct GPU API 支持数千并行多模态视觉环境（Sec. 2、Sec. 3）
+- 关键数字：通过 Tiled-Camera 与 OmniPhysics Direct GPU API 支持数千并行多模态视觉环境，且支持多机多卡扩展与延迟执行器建模（Sec. 2、Sec. 3）
 - 与本 idea 的关系：核心备选仿真平台（若兼顾 VLA 所需高质量 RGB 渲染、关节机械臂与 GPU 并发，比 SOFA 更契合主流顶会审稿预期，可结合 Newton 引擎）
+- 核对人与日期：Gemini，2026-12-06
+
+### Orbit（2023）
+
+- 标题：Orbit: A Unified Simulation Framework for Interactive Robot Learning Environments
+- 作者 / 机构：Mayank Mittal, Calvin Yu, Qinxi Yu, Jingzhou Liu, Nikita Rudin, David Hoeller, Ajay Mandlekar, Marco Hutter, Animesh Garg 等；ETH Zurich、多伦多大学、NVIDIA
+- 发表处：IEEE Robotics and Automation Letters (RA-L), Vol. 8, No. 6（2023，arXiv:2301.04195）
+- 链接：https://arxiv.org/abs/2301.04195 ；代码：https://github.com/isaac-sim/IsaacLab （已演化并入 Isaac Lab）
+- 核对深度：仅摘要
+- 一句话：Isaac Lab 的模块化前身框架，基于 NVIDIA Isaac Sim 提供光追渲染与 GPU 并行刚/柔体交互环境，集成 16 类机器人平台与 20+ 基准任务，可在数分钟内完成 RL 训练与大规模示范采集。
+- 输入模态：RGB（光追）、深度、物理传感器与机器人本体状态（支持 4 类传感模态与 10 种运动生成器）
+- 力信号的用法：提供基础物理接触与传感器接口（未专门聚焦高精度力历史弹性装配）
+- 是否有显式的形变或物体物理状态表征：支持刚体与布料/可变形体基础仿真状态
+- 对象与任务：开柜、折布、房间整理等单阶段与多阶段机器人操作任务
+- 实验平台：NVIDIA Isaac Sim GPU 并行仿真
+- 解决的难点：率先用统一模块化架构将 Isaac Sim 封装为适配 4 个主流学习库的交互式机器人学习环境
+- 留下的局限：后续功能与底层张量接口已由 `Isaac Lab` 全面替代升级
+- 关键数字：开箱提供 **16** 种机器人平台、**4** 类传感模态、**10** 种运动生成器与 **20+** 基准任务（Abstract）
+- 与本 idea 的关系：背景（Isaac Lab 前身）
 - 核对人与日期：Gemini，2026-12-06
 
 ### KineSoft（2025）
