@@ -1,0 +1,155 @@
+﻿短名,年份,发表处,论文页,代码,脉络编号,核对深度,与本idea关系
+When Does a Small VLA Pay Off?,2026,arXiv:2612.05650（2026-12）,https://arxiv.org/abs/2612.05650,https://github.com/nellopai/pusht-vla,01,全文,关键方法论警示（直接指导 SmolVLA 微调策略与审稿人关于“为何不用 Diffusion Policy”的质疑回应）
+Imitation Policies Fail Between Contacts,2026,arXiv:2612.05635（2026-12）,https://arxiv.org/abs/2612.05635,未公开,01,全文,背景 / 实证基准警示（审稿人常质疑失败归因；同时提供 2026 年纯仿真大规模实证研究获认可的写作范例）
+Can Visual World Models See Force?,2026,arXiv:2611.34422（2026-11）,https://arxiv.org/abs/2611.34422,未公开,01,全文,极强动机支撑（直接从 2026 年最新实证支撑 `docs/IDEA.md`“仅靠视觉难以准确感知受力形变”的核心命题）
+From 12 to 200 Demonstrations,2026,arXiv:2610.37170（2026-10）,https://arxiv.org/abs/2610.37170,未公开,01,全文,重要工程警示（使用 SmolVLA-450M 做实验时必须排查启动僵死、验证微调方式并确保足够评测回合数）
+SmolVLA,2025,arXiv:2506.01844（2025-06）,https://arxiv.org/abs/2506.01844,https://github.com/huggingface/lerobot （已开源权重与 LeRobot 集成）,01,全文 + 源码核对（`lerobot` 中 `configuration_smolvla.py` 与 `modeling_smolvla.py`）,拟采用底座模型（`docs/IDEA.md` 选定底座）
+$\pi_{0.5}$,2025,arXiv:2504.16054（2025-04）,https://arxiv.org/abs/2504.16054,已开源部分推理/微调支持（openpi 生态）,01,全文,背景 / 主流 VLA 范式标杆（同时在 `FabricBench` 2026 与 `From 12 to 200` 2026 中作为核心对比底座）
+GR00T N1,2025,arXiv:2503.14734（2025-03）,https://arxiv.org/abs/2503.14734,已开源（NVIDIA Isaac-GR00T）,01,全文,背景 / 备选开源双系统 VLA 底座（若未来升级至双臂大薄板装配，是比 SmolVLA 更强的双系统架构参考）
+OpenVLA-OFT,2025,Robotics: Science and Systems (RSS) 2025（arXiv:2502.19645）,https://arxiv.org/abs/2502.19645,项目页 https://openvla-oft.github.io,01,全文,背景 / 可借用的技术（FiLM 调制防模态忽略、并行动作块微调范式）
+$\pi_0$-FAST,2025,arXiv:2501.09747（2025-01）,https://arxiv.org/abs/2501.09747,已开源 FAST+ 通用动作分词器,01,仅摘要,背景（解释为何 `docs/IDEA.md` 选择 Flow Matching 而非传统离散分桶自回归）
+FlowPolicy,2025,"Proceedings of the AAAI Conference on Artificial Intelligence (AAAI) 2025, Vol. 39, No. 14, pp. 14754–14762",https://doi.org/10.1609/aaai.v39i14.33617,未核实,01,仅摘要,背景 / 可借用的技术（一致性流匹配可将 SmolVLA 的 10 步去噪进一步压低以满足高频接触闭环）
+$\pi_0$,2024,Robotics: Science and Systems (RSS) 2025（arXiv:2410.24164，2024-10）,https://arxiv.org/abs/2410.24164,已开源官方代码与权重（Physical-Intelligence/openpi）,01,全文,核心范式源头（SmolVLA 是其轻量开源化平替，且大量竞争者直接在 $\pi_0$ 上加力觉）
+CogACT,2024,arXiv:2411.19650（2024-11）,https://arxiv.org/abs/2411.19650,摘要称已在项目页开源,01,仅摘要,背景（确立“VLM 认知 + 扩散/流匹配动作专家”解耦范式的代表作之一）
+RDT-1B,2024,ICLR 2025（arXiv:2410.07864，2024-10）,https://arxiv.org/abs/2410.07864,已开源（thu-ml/RoboticsDiffusionTransformer）,01,全文,背景 / 技术参考（针对物理量数值尺度不稳导致的梯度爆炸，其 QKNorm/RMSNorm 对接入宽动态范围接触力很有参考价值）
+OpenVLA,2024,Conference on Robot Learning (CoRL) 2024（arXiv:2406.09246）,https://arxiv.org/abs/2406.09246,https://openvla.github.io （全开源）,01,全文,背景 / 开源 VLA 里程碑
+Octo,2024,Robotics: Science and Systems (RSS) 2024（arXiv:2405.12213）,https://arxiv.org/abs/2405.12213,已开源（octo-models/octo）,01,仅摘要,背景 / 架构参考（模块化石英块注意力易于插拔异构传感模态）
+RT-2,2023,Conference on Robot Learning (CoRL) 2023（arXiv:2307.15818）,https://arxiv.org/abs/2307.15818,未公开,01,仅摘要,背景（VLA 领域定义性奠基论文）
+Diffusion Policy,2023,Robotics: Science and Systems (RSS) 2023 / IJRR 扩展版（arXiv:2303.04137）,https://arxiv.org/abs/2303.04137,已开源（diffusion-policy.cs.columbia.edu）,01,全文,必比强基线（单任务加力历史 Diffusion Policy 是检验“为什么必须用 SmolVLA 而非轻量化扩散策略”的关键试金石）
+RT-1,2022,Robotics: Science and Systems (RSS) 2023（arXiv:2212.06817，2022-12）,https://arxiv.org/abs/2212.06817,已开源（google-research/robotics_transformer）,01,仅摘要,背景（通用机器人 Transformer 策略起点）
+GuidedVTLA,2026,arXiv:2612.05631（2026-12）,https://arxiv.org/abs/2612.05631,https://github.com/Shengqi77/GuidedVTLA,02,全文,直接竞争
+RT2C,2026,arXiv:2611.38170（2026-11）,https://arxiv.org/abs/2611.38170,未公开（项目页 https://jxyjxyw.github.io/RT2C ）,02,全文,直接竞争 / 可借用的技术（异步流匹配块内高速力闭环）
+FiLM-VLA / How Force Enters Matters,2026,arXiv:2611.36786（2026-11）,https://arxiv.org/abs/2611.36786,未公开,02,全文,直接竞争 / 关键方法论警示（可借用 FiLM 注入与推理时反事实探针评估）
+FORTH,2026,arXiv:2611.26744（2026-11）,https://arxiv.org/abs/2611.26744,https://github.com/Jordanlllll/FORTH,02,全文,直接竞争（含弹塑性薄壳与触觉 VLA 边缘部署）
+TacInno,2026,arXiv:2611.26405（2026-11）,https://arxiv.org/abs/2611.26405,未公开（项目页 https://tacinno.github.io ）,02,全文,直接竞争 / 关键可借用技术（“视觉+动作不可解释残差”思路与 tactile-off 因果验证协议）
+CoRA-VTLA,2026,arXiv:2611.23963（2026-11）,https://arxiv.org/abs/2611.23963,未公开（项目页 https://cora-vtla.github.io/ ）,02,全文,直接竞争（同时用到腕力历史差分 + 接触响应预训练 + VLA 动作专家）
+ForceHarness,2026,arXiv:2611.21099（2026-11）,https://arxiv.org/abs/2611.21099,未公开（项目页 https://showlab.github.io/ForceHarness ）,02,全文,可借用的技术 / 背景对比（其 HiddenPhys 基准及“物理量转译优于原始力”消融值得直接引用）
+DEFT-VLA,2026,arXiv:2610.14854（2026-10）,https://arxiv.org/abs/2610.14854,未公开,02,全文,直接竞争 / 可借用的技术（状态 token 掩码与接触段局部力特化）
+MIM-VLA,2026,arXiv:2610.08425（2026-10）,https://arxiv.org/abs/2610.08425,未公开,02,全文,直接竞争 / **SmolVLA 接入时序力表征的直接先例**（定向问题 6 关键证据）
+Opt2VLA,2026,arXiv:2609.23968（2026-09）,https://arxiv.org/abs/2609.23968,未公开,02,全文,可借用的技术（轨迹优化/物理仿真生成多模态力数据 + 显式力指令接口）
+CompVLA,2026,Conference on Robot Learning (CoRL) 2026（arXiv:2609.23614）,https://arxiv.org/abs/2609.23614,未公开（项目页 https://compvla.github.io ）,02,全文,直接竞争 / 可作 baseline（尤其对照本 idea 仍输出纯位姿 $a_t \in \mathbb{R}^7$ 的短板）
+ForceRFT,2026,arXiv:2609.22840（2026-09）,https://arxiv.org/abs/2609.22840,未公开,02,全文,直接竞争 / **SmolVLA + 腕力闭环的直接先例**
+VT-Bridge,2026,arXiv:2609.22606（2026-09）,https://arxiv.org/abs/2609.22606,未公开,02,全文,直接竞争 / **必比强基线**（已在 SmolVLA 上验证）
+ForceDelta-VLA,2026,arXiv:2609.18242（2026-09）,https://arxiv.org/abs/2609.18242,未公开,02,全文,直接竞争 / 可借用的技术（严格区分“无力占位 token”与“物理零力”对本 idea 的 D2 对照设计有直接启发）
+CC-VLA / CR-VLA-Force,2026,IEEE Robotics and Automation Letters (RA-L) 2026 录用（arXiv:2609.05832）,https://arxiv.org/abs/2609.05832,未公开,02,全文,直接竞争（历史力序列 patch 编码 + $\pi_0$ 流匹配底座 + 自适应柔顺控制）
+N0-VTLA,2026,arXiv:2607.23782（2026-07）,https://arxiv.org/abs/2607.23782,https://github.com/neoteai/N0-VTLA,02,全文,直接竞争 / 可借用的技术（未来触觉潜 token 瓶颈设计）
+FM-VLA,2026,arXiv:2607.18231（2026-07）,https://arxiv.org/abs/2607.18231,未公开,02,全文,直接竞争 / 极关键技术参照（长程力历史 + 动作专家后缀注入 + 防长度捷径增强）
+ResTacVLA,2026,IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026 录用（arXiv:2607.03387）,https://arxiv.org/abs/2607.03387,未公开（项目页 https://awilekong.github.io/ResTacVLA/ ）,02,全文,直接竞争 / 可借用的技术（预测编码残差过滤视觉冗余、定量验证触觉正交信息增益）
+TACO,2026,arXiv:2607.02840（2026-07）,https://arxiv.org/abs/2607.02840,未公开（项目页 https://taco-wm.github.io/ ）,02,全文,背景 / 竞争路线（世界模型驱动触觉后训练）
+PaCo-VLA,2026,arXiv:2606.00515（2026-06，v2 2026-09）,https://arxiv.org/abs/2606.00515,未公开,02,全文,可借用的技术（无源性柔顺护盾 + 严格的因果反事实归因评测）
+TactileReflex,2026,IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026（arXiv:2605.23568）,https://arxiv.org/abs/2605.23568,未公开（项目页 https://shayfeng.github.io/TactileReflex/ ）,02,全文,可借用的技术 / 强支撑论据（直接论述“端到端策略无显式可解释中间状态难以施加透明形变安全上界”）
+ForceFlow,2026,arXiv:2605.11048（2026-05）,https://arxiv.org/abs/2605.11048,https://github.com/JokerESC/ForceFlow,02,全文,直接竞争 / 可作 baseline（开源流匹配 + 力历史非对称融合架构）
+FD-VLA,2026,2026 IEEE International Conference on Robotics and Automation (ICRA 2026),https://doi.org/10.1109/icra57385.2026.11695889,未核实,02,仅摘要（IEEE 付费墙，经 OpenAlex/Crossref 与 `2609.18242` / `2609.19976` 正文引用交叉核实）,背景 / 相邻技术（力蒸馏对照）
+HapticVLA,2026,arXiv:2603.15257（2026-03，v2 2026-08）,https://arxiv.org/abs/2603.15257,未公开（基于 https://github.com/huggingface/lerobot ）,02,全文,直接竞争 / **SmolVLA 接触任务改造直接先例**
+ForceVLA2,2026,IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026 录用（arXiv:2603.15169）,https://arxiv.org/abs/2603.15169,未公开,02,全文,直接竞争 / **必比强基线**（2026 CVPR 顶会标杆）
+TacVLA,2026,arXiv:2603.12665（2026-03，v4 2026-09）,https://arxiv.org/abs/2603.12665,未公开,02,全文,直接竞争 / 可借用的技术（接触门控屏蔽非接触噪声）
+CRAFT,2026,arXiv:2602.12532（2026-02）,https://arxiv.org/abs/2602.12532,未公开,02,全文,直接竞争 / 可借用的技术（VIB 力感知课程微调防模态忽略）
+TaF-VLA,2026,arXiv:2601.20321（2026-01）,https://arxiv.org/abs/2601.20321,未公开（项目页 https://peilin-666.github.io/projects/TaF-VLA/ ）,02,全文,直接竞争（明确验证了力/触觉的历史依赖性）
+TA-VLA,2025,Conference on Robot Learning (CoRL) 2025（arXiv:2509.07962；PMLR v305）,https://arxiv.org/abs/2509.07962,未核实（项目页见论文）,02,全文,直接竞争 / **最关键架构设计参照与 Q6/Q8 直接先例**
+OmniVTLA,2025,IEEE Robotics and Automation Letters (RA-L) 录用（arXiv:2508.08706，2025-08，v3 2026-06）,https://arxiv.org/abs/2508.08706,未公开（项目页 https://readerek.github.io/Objtac.github.io/ ；数据集 https://omnisharingdb.paxini.com/ ）,02,全文,直接竞争（定向问题 3 核查对象）
+VLA-Touch,2025,arXiv:2507.17294（2025-07）,https://arxiv.org/abs/2507.17294,论文摘要声明开源（URL 见论文页外链，未在正文中直接列出明文仓库名）,02,全文,背景 / 可借用的双层触觉解耦思路
+Tactile-VLA,2025,arXiv:2507.09160（2025-07）,https://arxiv.org/abs/2507.09160,未公开,02,全文,直接竞争（定向问题 3 核查对象）
+FA-RDP,2026,arXiv:2607.28596（2026-07）,https://arxiv.org/abs/2607.28596,项目页 https://fa-rdp.github.io,02,全文,可作 baseline / 可借用的技术（接触前后自适应控制频率）
+FACTR 2,2026,arXiv:2606.12406（2026-06，v2 2026-08）,https://arxiv.org/abs/2606.12406,项目页 https://jasonjzliu.com/factr2,02,全文,可借用的技术（低成本臂无传感器外力估计 + 接触段数据重采样）
+Feel the Force / FTF,2025,arXiv:2506.01944（2025-06）,https://arxiv.org/abs/2506.01944,项目页 https://feel-the-force-ftf.github.io,02,全文,背景 / 关键观点支撑（“被动输入力”不如“主动输出力/控制约束”）
+ForceVLA,2025,Advances in Neural Information Processing Systems (NeurIPS) 2025（arXiv:2505.22159）,https://arxiv.org/abs/2505.22159,https://github.com/ft-robotic/ForceVLA,02,全文,直接竞争 / **必比第一基线**（定向问题 2 专项对象）
+VTLA,2025,arXiv:2505.09577（2025-05）,https://arxiv.org/abs/2505.09577,未公开,02,全文,直接竞争（定向问题 3 核查对象）
+TLA,2025,arXiv:2503.08548（2025-03）,https://arxiv.org/abs/2503.08548,未公开,02,全文,背景 / 早期触觉 VLA 脉络节点
+Reactive Diffusion Policy / RDP,2025,Robotics: Science and Systems (RSS) 2025（arXiv:2503.02881）,https://arxiv.org/abs/2503.02881,项目页与传感器驱动见论文（GelSight/MCTac）,02,全文,直接竞争 / **必比强基线**（定向问题 3 核查对象）
+FACTR,2025,arXiv:2502.17432（2025-02，v2 2025-04）,https://arxiv.org/abs/2502.17432,https://jasonjzliu.com/factr/,02,全文,直接竞争 / 可借用的训练策略（视觉退化课程迫使策略真正使用力历史）
+DexForce,2025,arXiv:2501.10356（2025-01，v2 2025-03）,https://arxiv.org/abs/2501.10356,项目页 https://clairelc.github.io/dexforce.github.io/,02,全文,可借用的技术 / 强实证参照（6 轴连续力远优于二值接触信号；动作端力知情虚拟目标设计）
+FuSe,2025,arXiv:2501.04693（2025-01）,https://arxiv.org/abs/2501.04693,https://github.com/kylestach/bigvision-palivla （项目页 https://fuse-model.github.io ）,02,全文,背景 / 关键方法论奠基（定向问题 3 核查对象；揭示新模态忽略现象）
+FoAR,2025,"IEEE Robotics and Automation Letters (RA-L), vol. 10, no. 6, pp. 5625–5632, 2025",https://doi.org/10.1109/lra.2025.3560871,未核实,02,仅摘要（IEEE 付费墙，结合 `FACTR 2502.17432` 与 `DEFT-VLA 2610.14854` 正文引用交叉核实）,背景 / 接触门控融合前驱
+Adaptive Compliance Policy / ACP,2024 / 2025,arXiv:2410.09309（2024-10，v2 2025-03；注：后发表于 ICRA 2025，本文核对基于 arXiv v2 全文）,https://arxiv.org/abs/2410.09309,项目页 https://adaptive-compliance.github.io,02,全文,可作 baseline / 可借用的技术（各向异性刚度与虚拟位姿输出空间）
+ForceMimic,2025,2025 IEEE International Conference on Robotics and Automation (ICRA 2025)（arXiv:2410.07554）,https://arxiv.org/abs/2410.07554,项目页 https://forcemimic.github.io,02,全文,背景 / 采集与正交混合力–位控制参照
+DLO-Anything,2026,arXiv:2611.40763（2026-11）,https://arxiv.org/abs/2611.40763,未核实（摘要称公开代码与评估结果）,03,仅摘要,背景 / 可借用的技术（物理条件化 token 表征与多样性缩放规律）
+FabricBench,2026,arXiv:2611.31577（2026-11）,https://arxiv.org/abs/2611.31577,未公开（项目页 https://fabricbench.github.io/ ）,03,全文,背景 / 基准设计参考（物理接触真实性与形变分级评测范式）
+ClothDojo,2026,arXiv:2611.01190（2026-10）,https://arxiv.org/abs/2611.01190,未核实,03,仅摘要,背景 / 可借用的技术（仿真特权形变信息辅助生成高质量 VLA 示范数据）
+Perspective on Open Challenges in DOM,2026,arXiv:2602.22998（2026-02）,https://arxiv.org/abs/2602.22998,不适用（综述）,03,全文,背景（支持文献树定位与 PBD vs FEM 选型论据）
+DeformerNet,2024,arXiv:2305.04449（2023-05 初稿，2024-02 v3，投 IEEE T-RO）,https://arxiv.org/abs/2305.04449,未核实,03,全文,背景 / 对比参考（纯视觉点云 3D 弹性体形状伺服的代表作，反衬无力觉方案的局限）
+Challenges and Outlook in DOM,2022,"IEEE Robotics & Automation Magazine, Vol. 29, No. 3, pp. 67–77（2022）",https://doi.org/10.1109/mra.2022.3147415,不适用（综述）,03,仅摘要,背景
+Yin et al. DOM Survey,2021,"Science Robotics, Vol. 6, Issue 54（2021）",https://doi.org/10.1126/scirobotics.abd8803,不适用（综述）,03,仅摘要,背景
+She et al. Tactile Cable,2021,"The International Journal of Robotics Research (IJRR), Vol. 40, Issue 12–14, pp. 1385–1401（2021）",https://doi.org/10.1177/02783649211027233,未核实（项目页 http://gelsight.csail.mit.edu/cable/ ）,03,仅摘要,背景 / 经典对照（触觉闭环处理柔性装配的代表性经典方法）
+HermiteTwin,2026,arXiv:2611.27282（2026-11）,https://arxiv.org/abs/2611.27282,未公开,03,全文,可借用的技术（薄板/薄壳的紧凑 Hermite 弯曲表征与形变-接触解耦思想）
+Flexibility-Aware Manipulation,2026,arXiv:2610.41702（2026-10，投 IEEE 期刊）,https://arxiv.org/abs/2610.41702,未公开,03,全文,可借用的技术 / 理论参考（弹性梁主导模态数选取与形变状态可观性判据）
+LABIT,2026,arXiv:2610.16398（2026-10）,https://arxiv.org/abs/2610.16398,摘要称已公开（具体 URL 未核实）,03,仅摘要,背景 / 基准参考（工业长时程装配任务定义与评分协议参考）
+FORM,2026,arXiv:2609.38105（2026-09，投 IEEE 会议/期刊）,https://arxiv.org/abs/2609.38105,https://github.com/form-robots/FORM,03,全文,可借用的技术 / 强对照（显式物理辨识+规划 vs 端到端 VLA）
+FRCH Automated Assembly,2026,arXiv:2608.06996（2026-08）,https://arxiv.org/abs/2608.06996,未公开,03,仅摘要,背景（反衬传统硬自动化在柔性线束装配上的专用化局限）
+Delicate Snap-Fit Dual-Arm,2025,arXiv:2511.18153（2025-11）,https://arxiv.org/abs/2511.18153,摘要与正文称公开多模态卡扣数据集（具体 URL 未核实）,03,全文,可借用的技术 / 任务参考（弹性卡扣“储能-突变”物理特性与轴向变刚度防过冲控制）
+RL-FFC Insertion,2025,arXiv:2509.13731（2025-09）,https://arxiv.org/abs/2509.13731,未公开,03,全文,可作 baseline / 对比参考（柔性薄片/排线亚毫米级工业插装的纯视觉 sim-to-real 基线）
+Funnel Peg-in-Hole,2025,Robotics: Science and Systems (RSS) 2025（arXiv:2506.22766）,https://arxiv.org/abs/2506.22766,未公开,03,全文,背景 / 基准参考（NIST ATB 工业装配基准与柔顺交互收缩不确定性思想）
+Sun et al. CGAN Gap Surrogate,2026,"Journal of Manufacturing Systems (JMS), Vol. 84, pp. 518–540（2026）",https://doi.org/10.1016/j.jmsy.2025.12.018,未公开,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景 / 场景支撑（证明航空弱刚性装配对快速变形预测与间隙约束的强烈工程需求）
+Li et al. Thin-Walled Compliance Grinding,2026,"Robotics and Computer-Integrated Manufacturing (RCIM), Vol. 98, 103147（2026）",https://doi.org/10.1016/j.rcim.2025.103147,未公开,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景 / 技术参考（说明真实工业薄壁件接触作业离不开底层柔顺/阻抗控制）
+Wang et al. FVFC-MTRL Batch Assembly,2026,"IEEE Transactions on Automation Science and Engineering (T-ASE), Vol. 23, pp. 5502–5515（2026）",https://doi.org/10.1109/tase.2026.3669249,未公开,03,仅摘要,背景 / 可借用的技术（多物理参数子任务蒸馏提升跨刚度/跨配合量鲁棒性）
+Liu et al. Flexible Fixture Optimization,2025,"Robotics and Computer-Integrated Manufacturing (RCIM), Vol. 93, 102929（2025）",https://doi.org/10.1016/j.rcim.2024.102929,未公开,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景（工业弱刚性装配主流工装优化路线对照）
+Zhang et al. C2AE-Tri Deformation Surrogate,2024,"Journal of Manufacturing Systems (JMS), Vol. 77, pp. 708–729（2024）",https://doi.org/10.1016/j.jmsy.2024.10.009,未公开,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景 / 思路对照（用自编码器低维隐变量压缩 FEM 位移场与本 idea 的 $z_t$ 呼应）
+Xu et al. Dual-Robot Stiffness Matching,2024,"Robotics and Computer-Integrated Manufacturing (RCIM), Vol. 88, 102726（2024）",https://doi.org/10.1016/j.rcim.2024.102726,未公开,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景 / 物理机制参考（强调薄壁操作中机器人刚度与构件刚度耦合的重要性）
+Guo et al. Aeronautical Thin-Walled Assembly,2023,"Robotics and Computer-Integrated Manufacturing (RCIM), Vol. 80, 102473（2023）",https://doi.org/10.1016/j.rcim.2022.102473,不适用,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景 / 动机支撑（直接印证“薄壁装配不仅要位置到位，更须满足形变与接触力/内应力约束”）
+Luo et al. Parametric Space Envelope,2021,"IEEE Transactions on Automation Science and Engineering (T-ASE), Vol. 18, No. 3, pp. 1505–1515（2021）",https://doi.org/10.1109/tase.2020.3035735,未公开,03,仅摘要,背景（低维参数化表达构件变形形态的制造工程先例）
+Wen et al. Composite Fuselage Virtual Assembly,2019,"Journal of Manufacturing Systems (JMS), Vol. 52, pp. 55–62（2019）",https://doi.org/10.1016/j.jmsy.2019.04.001,未公开,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景 / 关键物理动机（强力支撑弱刚性装配必须把形变/应力约束而非单纯末端位姿误差作为评价指标）
+Manohar et al. PIXI-DUST Shim Gaps,2018,"Journal of Manufacturing Systems (JMS), Vol. 48, pp. 87–95（2018）",https://doi.org/10.1016/j.jmsy.2018.01.011,未公开,03,仅摘要,背景 / 强力理论依据（真实航空数据证明大尺寸弱刚性结构的装配变形/间隙高度集中在极低维主成分模态子空间内）
+Shah et al. Interlinked DLO Aircraft Assembly,2018,"IEEE Transactions on Automation Science and Engineering (T-ASE), Vol. 15, No. 4, pp. 1823–1838（2018）",https://doi.org/10.1109/tase.2018.2811626,未公开,03,仅摘要,背景（航空柔性件装配规划经典工作）
+Hu & Camelio Compliant Assembly,2006,"CIRP Annals, Vol. 55, No. 1, pp. 19–22（2006）",https://doi.org/10.1016/s0007-8506(07)60357-6,不适用,03,仅摘要（核验 Crossref/OpenAlex 元数据及公开检索摘要，付费全文未打开）,背景（柔顺装配领域奠基文献）
+Camelio et al. Multi-Station Variation,2003,"Journal of Mechanical Design (ASME JMD), Vol. 125, No. 4, pp. 673–681（2003）",https://doi.org/10.1115/1.1631574,未公开,03,仅摘要,背景（奠基文献）
+Liu & Hu MIC Sheet Metal,1997,"Journal of Manufacturing Science and Engineering (ASME JMSE), Vol. 119, No. 3, pp. 368–374（1997）",https://doi.org/10.1115/1.2831115,未公开,03,仅摘要,背景 / 奠基文献（弹性薄板“接触力 ↔ 变形场”线性刚度/影响系数关系的工程起源）
+PhysReader,2026,arXiv:2611.34894（2026-11）,https://arxiv.org/abs/2611.34894,未核实（摘要称有项目页）,04,仅摘要,可借用的技术 / 方法论警示（揭示纯仿真验证对输入模态排序的失真风险，以及特权 3D 形变教师蒸馏思想）
+Physics-Informed Tactile DLO Shape,2026,arXiv:2611.22990（2026-11）,https://arxiv.org/abs/2611.22990,未公开（称录用后开源）,04,全文,高度相关 / 可借用的技术（真机用动捕标记采形变真值的实验范式 + 无视觉边界力学反演全局形变的能力与屈曲失效边界）
+Single-View RGB-D Force-Deformation,2026,IEEE International Conference on Robotics and Biomimetics (ROBIO) 2026（arXiv:2611.15650）,https://arxiv.org/abs/2611.15650,未公开,04,全文,对照参考（反面印证弹性构件装配无法靠“接触后退刀视觉观测”，必须在接触中实时融合力与视觉感知瞬时弹性形变）
+cRVAE Full-Shape Estimation,2026,arXiv:2609.10308（2026-09）,https://arxiv.org/abs/2609.10308,未公开,04,全文,可借用的技术 / 警示（证明用轻量潜变量解码全形可满足高速闭环，但未标定/无力反馈下 sim-to-real 漂移显著）
+SOFA Soft Tissue GNN,2026,arXiv:2608.20967（2026-08）,https://arxiv.org/abs/2608.20967,未公开,04,全文,直接相关 / 强参考（与 `docs/IDEA.md` 同样以 **SOFA + 硅胶/弹性悬臂梁标定** 为起点，直接证明上游本构标定对力数据可信度的决定性影响）
+ViTaSCOPE,2025,Robotics: Science and Systems (RSS) 2025,https://doi.org/10.15607/rss.2025.xxi.054,未核实,04,仅摘要,可借用的技术 / `VIRDO` 脉络追踪（验证 `VIRDO` 系隐式场路线截至 2025 仍以独立状态估计器为主）
+PhysTwin,2025,arXiv:2503.17973（2025-03）,https://arxiv.org/abs/2503.17973,未核实（项目页 https://jianghanxiao.github.io/phystwin-web/ ）,04,全文,背景 / 对比参考（纯视觉逆物理数字孪生代表作，反衬“仅有视觉而无力觉/FEM 刚度”对高刚度弹性结构件的不足）
+NeuralFeels,2024,"Science Robotics, Vol. 9, Issue 96（2024）",https://doi.org/10.1126/scirobotics.adl0628,公开 FeelSight 评测集（70 组实验）,04,仅摘要,背景 / 强证据支撑（为“重度遮挡下触/力觉与视觉互补”提供 *Science Robotics* 级定量证据）
+Realtime Robust DLO Shape,2024,"IEEE International Conference on Robotics and Automation (ICRA) 2024, pp. 10734–10740（arXiv:2403.16146）",https://arxiv.org/abs/2403.16146,未公开,04,仅摘要,背景（视觉关键点/样条形变表征的代表作）
+Multi-tap Resistive FEM,2023,IEEE Robotics and Automation Letters (RA-L)（arXiv:2311.14566，2023-11）,https://arxiv.org/abs/2311.14566,未公开,04,仅摘要,背景 / 技术对照（展示 SOFA/FEM 逆力学状态估计精度与无内置传感器工件的差异）
+NDCF,2023,Robotics: Science and Systems (RSS) 2023,https://doi.org/10.15607/rss.2023.xix.080,未核实（项目页 https://www.mmintlab.com/ndcf/ ）,04,仅摘要,直接相关 / `VIRDO` 核心续作（证明“仿真 FEM 训练 + 视触觉形变隐式场”可零样本迁移真机）
+VIRDO++,2022,Conference on Robot Learning (CoRL) 2022（arXiv:2210.03701）,https://arxiv.org/abs/2210.03701,未公开（项目页 https://www.mmintlab.com/virdopp ）,04,全文,最直接相关先驱（视触觉隐式形变状态估计的里程碑；本 idea 试图把类似显式形变表征向前推入高速 VLA 装配控制闭环）
+VIRDO,2022,IEEE International Conference on Robotics and Automation (ICRA) 2022（arXiv:2202.00868）,https://arxiv.org/abs/2202.00868,https://github.com/MMintLab/VIRDO,04,全文,奠基先驱（确立了“FEM 真值监督 + 视觉与腕部力融合 → 显式形变隐码”的经典范式）
+Rucker & Webster Cosserat Rod,2011,"IEEE Transactions on Robotics (T-RO), Vol. 27, No. 6, pp. 1033–1044（2011）",https://doi.org/10.1109/tro.2011.2160469,未公开,04,仅摘要,背景 / 经典力学基石（与 `docs/IDEA.md` 的 Euler–Bernoulli 梁验证同属细长弹性体经典解析理论，也是高精度的物理上界参考）
+Benchmarking MuJoCo Deformable,2026,arXiv:2611.24008（2026-11）,https://arxiv.org/abs/2611.24008,未公开,05,全文,重要仿真选型依据（解释为何不能轻易用 MuJoCo flexcomp 替代高精度 FEM 来做物理严格验证）
+SimuGuard,2026,arXiv:2610.41857（2026-10，v2 2026-11）,https://arxiv.org/abs/2610.41857,https://github.com/ALEXander22568/simuguard,05,全文,重要方法论参考（若构建弱刚性薄板仿真基准，必须做类似 `SimuGuard` 的接触伪影审计与物理一致性验证）
+ManiPhysicsBench,2026,arXiv:2610.02802（2026-10）,https://arxiv.org/abs/2610.02802,https://github.com/sangwu99/ManiPhysicsBench_Arxiv,05,全文,高相关基准/指标参考（可借鉴“任务成功 vs 形变约束安全成功”双指标评估体系）
+DeformX,2026,IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026（arXiv:2606.22116）,https://arxiv.org/abs/2606.22116,项目页 deformx.github.io,05,全文,可借用的工程思路（“高精连续体求解器 + Isaac Sim 视觉渲染”协同仿真路线是修复 SOFA 渲染短板的一种替代思路）
+TactSpace,2026,IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026（arXiv:2606.18959）,https://arxiv.org/abs/2606.18959,摘要称开源基于 Warp 的 Isaac Lab 罚函数触觉仿真插件,05,仅摘要,可借用的技术（力/形变 sim-to-real 迁移不必死磕原始信号像素一致，可在物理潜空间对齐）
+ETac,2026,IEEE International Conference on Robotics and Automation (ICRA) 2026（arXiv:2604.20295）,https://arxiv.org/abs/2604.20295,项目页 https://lassford.github.io/ETac/,05,全文,背景 / 仿真提速佐证（直接定量给出传统 FEM 相对轻量 GPU 代理在并行学习上的 128× 容量差距）
+FLASH,2026,arXiv:2604.17513（2026-04）,https://arxiv.org/abs/2604.17513,网站 https://siyuanluo.com/flash,05,全文,极具潜力的替代仿真器候选（在 Table I 中直接对比了 SOFA、Isaac Sim、Newton、Genesis、MuJoCo 的全部关键维度）
+Isaac Lab,2025,arXiv:2511.04831（2025-11，技术报告）,https://arxiv.org/abs/2511.04831,https://github.com/isaac-sim/IsaacLab,05,全文,核心备选仿真平台（若兼顾 VLA 所需高质量 RGB 渲染、关节机械臂与 GPU 并发，比 SOFA 更契合主流顶会审稿预期，可结合 Newton 引擎）
+Orbit,2023,"IEEE Robotics and Automation Letters (RA-L), Vol. 8, No. 6（2023，arXiv:2301.04195）",https://arxiv.org/abs/2301.04195,https://github.com/isaac-sim/IsaacLab （已演化并入 Isaac Lab）,05,仅摘要,背景（Isaac Lab 前身）
+KineSoft,2025,arXiv:2503.01078（2025-03）,https://arxiv.org/abs/2503.01078,项目页 kinesoft-policy.github.io,05,全文,重要正向佐证（直接呼应“原始物理传感 → 显式形变表征 → 生成式策略”优于直接端到端原始传感输入）
+GarmentLab,2024,Advances in Neural Information Processing Systems (NeurIPS) 2024（arXiv:2411.01200）,https://arxiv.org/abs/2411.01200,已开源,05,仅摘要,背景（NeurIPS 接收可变形基准论文的结构与真机校验范式参考）
+Orbit-Surgical,2024,"IEEE International Conference on Robotics and Automation (ICRA) 2024, pp. 15509–15516",https://doi.org/10.1109/icra57147.2024.10611637,项目页 orbit-surgical.github.io,05,仅摘要,背景（印证连 SOFA 大本营手术领域也在 2024 年加速拥抱 GPU 光追框架）
+SofaGym,2023,"Soft Robotics, Vol. 10, No. 2, pp. 410–430（2023）",https://doi.org/10.1089/soro.2021.0123,已开源（SofaDefrost/SofaGym）,05,仅摘要,背景（SOFA 接入机器人学习生态的代表平台）
+LapGym / sofa_env,2023,"Journal of Machine Learning Research (JMLR), Vol. 24（2023，arXiv:2302.09606）",https://arxiv.org/abs/2302.09606,https://github.com/ScheiklP/lap_gym,05,全文,重要工程参考与风险预警（若沿用 SofaPython3，其 `sofa_templates` 与 `sofa_godot` 架构是最成熟参考，同时其 Sec. 7.1 直接暴露审稿人会追问的 SOFA 缺陷）
+Ou & Tavakoli,2023,"IEEE Robotics and Automation Letters (RA-L), Vol. 8, No. 5, pp. 2502–2509（2023）",https://doi.org/10.1109/lra.2023.3254860,未公开,05,仅摘要,背景（FEM 仿真训练软体 RL 策略并成功 sim-to-real 的少量顶刊案例之一）
+DaXBench,2023,International Conference on Learning Representations (ICLR) 2023 Oral（arXiv:2210.13066）,https://arxiv.org/abs/2210.13066,https://github.com/AdaCompNUS/DaXBench,05,全文,背景（展示纯仿真可变形基准如何在 ICLR Oral 脱颖而出——靠“统一高并发平台 + 8 算法深层失效规律”）
+DiffCloth,2022,"ACM Transactions on Graphics (TOG), 2022（arXiv:2106.05306）",https://arxiv.org/abs/2106.05306,已开源,05,仅摘要,背景（干摩擦可微弹性仿真的图形学/机器人交叉奠基作）
+DiSECt,2021,Robotics: Science and Systems (RSS) 2021（arXiv:2105.12244）,https://arxiv.org/abs/2105.12244,已开源,05,仅摘要,可借用的验证思路（将自建仿真器的接触合力与形变场同时对标商业 FEM 与实测数据）
+PlasticineLab,2021,International Conference on Learning Representations (ICLR) 2021 Spotlight（arXiv:2104.03311）,https://arxiv.org/abs/2104.03311,已开源,05,仅摘要,背景（经典可微软体基准）
+MeshGraphNets,2021,International Conference on Learning Representations (ICLR) 2021（arXiv:2010.03409）,https://arxiv.org/abs/2010.03409,已开源（deepmind-research）,05,仅摘要,背景 / 可借用的技术（若需在策略内部或 MPC 中加速薄板 FEM 预测，是 `SOFA Tissue GNN` 等的共同祖师架构）
+SoftGym,2020,Conference on Robot Learning (CoRL) 2020（arXiv:2011.07215）,https://arxiv.org/abs/2011.07215,已开源（Xingyu-Lin/softgym）,05,仅摘要,背景（早期纯仿真 DOM 基准发 CoRL 的先例，但 2026 年标准已大幅提高至真接触耦合+真机排序校验如 `FabricBench`）
+GNS,2020,International Conference on Machine Learning (ICML) 2020（arXiv:2002.09405）,https://arxiv.org/abs/2002.09405,已开源,05,仅摘要,背景（学习型物理仿真奠基工作）
+DiffTaichi,2020,International Conference on Learning Representations (ICLR) 2020（arXiv:1910.00935）,https://arxiv.org/abs/1910.00935,已开源（taichi-dev/difftaichi）,05,仅摘要,背景（可微物理底层基础设施）
+SOFA Framework,2012,"*Studies in Mechanobiology, Tissue Engineering and Biomaterials*, Springer, pp. 283–321（2012）",https://doi.org/10.1007/8415_2012_125,https://github.com/sofa-framework/sofa,05,仅摘要（核验 Crossref/OpenAlex 元数据及 SOFA 官方仓库；经 `LapGym`、`FLASH`、`SOFA Soft Tissue GNN` 全文交叉佐证）,`docs/IDEA.md` 拟选用的先导仿真平台（需审慎评估其仅作力学校验基准 vs 全流程 VLA 数据引擎的利弊）
+MetricBridge,2026,arXiv:2612.03290（2026-12）,https://arxiv.org/abs/2612.03290,未公开,06,仅摘要,极强正面方法论参考（展示“显式物理中间接口 + 逐分量真值替换因果归因”的顶会级实验设计范式）
+Visual Predicted Force,2026,arXiv:2610.04741（2026-10）,https://arxiv.org/abs/2610.04741,项目页 https://visual-force.github.io/,06,全文,可借用的技术（将显式物理/形变预测用于推理期多候选流匹配动作筛选，比单纯训练期加辅助损失更能保证约束满足）
+ZeroTouch,2026,arXiv:2609.21726（2026-09）,https://arxiv.org/abs/2609.21726,未公开,06,全文,高相关对照与强力论据（既提供 SmolVLA 在力敏任务 10–35% 惨败的硬基准，又坦白纯视觉特权蒸馏在隐性负载/刚度上的极限）
+PhysVLA,2026,arXiv:2606.13886（2026-06）,https://arxiv.org/abs/2606.13886,未公开,06,全文,可借用的技术（Table 1 物理约束四分类框架 + 推理期物理一致性门控思想）
+GeoVLA,2025,arXiv:2508.09071（2025-08）,https://arxiv.org/abs/2508.09071,摘要称有项目页,06,仅摘要,可借用的架构范式（“保持 2D VLM 不变 + 并行物理/几何编码器 → 在 Action Expert 侧融合”与在 SmolVLA 上接入形变/力历史的合理架构高度一致）
+DreamVLA,2025,arXiv:2507.04447（2025-07）,https://arxiv.org/abs/2507.04447,已开源（摘要称发布项目页/代码/HF）,06,全文,可借用的关键技术（当把显式形变 $z_t$ 与动作/语言联合训练时，必须防范多目标表征相互干扰，块级注意掩码可直接借鉴）
+WorldVLA,2025,arXiv:2506.21539（2025-06）,https://arxiv.org/abs/2506.21539,https://github.com/alibaba-damo-academy/WorldVLA,06,全文,背景（视觉世界模型统一 VLA 代表作，作为显式中间预测的正向对照）
+UP-VLA,2025,International Conference on Machine Learning (ICML) 2025（arXiv:2501.18867）,https://arxiv.org/abs/2501.18867,https://github.com/CladernyJorn/UP-VLA,06,全文,正向证据支撑（有力佐证预训练 VLM 缺底层物理/空间细节，显式物理/状态预测监督能大幅补齐短板）
+3D-VLA,2024,International Conference on Machine Learning (ICML) 2024（arXiv:2403.09631）,https://arxiv.org/abs/2403.09631,项目页 https://vis-www.cs.umass.edu/3dvla,06,全文,背景（显式 3D 状态生成式 VLA 的先驱）
+Visual Dexterity,2023,"Science Robotics, Vol. 8, Issue 84（2023）",https://doi.org/10.1126/scirobotics.adc9244,已开源,06,仅摘要,背景 / 经典范式（展示仿真特权状态 teacher–student 蒸馏的威力与无真实力反馈的局限）
+RMA,2021,Robotics: Science and Systems (RSS) 2021,https://doi.org/10.15607/rss.2021.xvii.011,项目页 https://ashish-kmr.github.io/rma-legged-robots/,06,仅摘要,极强可借用范式（用 RMA 思路把“松散的形变辅助损失”升级为“跨未知刚度/未知接触工况下必须在线推断的物理隐状态瓶颈 $z_t$”）
+Residual Compliant Policy,2026,arXiv:2610.14035（2026-10）,https://arxiv.org/abs/2610.14035,项目页 residual-compliant-policy.github.io,07,全文,可借用的技术（导纳参考位姿残差修正 + 仅需极少真机示范的 Real2Sim2Real 路线）
+Wrench-ACT,2026,arXiv:2609.37552（2026-09）,https://arxiv.org/abs/2609.37552,"摘要称录用后公开超 1,000 条力旋量示教数据集",07,全文,重大方法论警示（直接对标 `docs/IDEA.md` 仅输出笛卡尔位置 $a_t \in \mathbb{R}^7$ 的脆弱性：若只把力作输入而不赋予动作空间柔顺/力控能力，紧公差接触任务极易卡死崩盘）
+LeCo,2026,arXiv:2609.31439（2026-09，投 IEEE 期刊）,https://arxiv.org/abs/2609.31439,项目页 https://rtnow.github.io/leco/,07,全文,重要控制洞察（提示如果给 SmolVLA 下挂导纳控制器，必须处理慢策略与快柔顺层的指令冲突）
+Impedance Cloning,2026,arXiv:2609.30842（2026-09，投 IEEE RA-L）,https://arxiv.org/abs/2609.30842,未公开,07,全文,可借用的技术（解释“为什么接触模仿学习应该输出柔顺/平衡点参数而非观测轨迹”）
+Compliance for Free,2026,arXiv:2609.19976（2026-09，投 ICRA 2027）,https://arxiv.org/abs/2609.19976,项目页 https://icra2027.github.io/free-compliance/,07,全文,高相关可借用技术（VLM 后单力 token + 6 维刚度输出 + **Force dropout / 偏置注入防模态忽略**，同时直接给 D2 对照提供更强的消融思路）
+HIL-SERL,2024,arXiv:2410.21845（2024-10，v3 2025-03）,https://arxiv.org/abs/2410.21845,已开源（rail-berkeley/hil-serl）,07,全文,强实证对照（展示纯模仿学习在精密接触装配上的天花板，以及底层柔顺控制+残差 RL 的强大威力）
+SERL,2024,IEEE International Conference on Robotics and Automation (ICRA) 2024（arXiv:2401.16013）,https://arxiv.org/abs/2401.16013,已开源（rail-berkeley/serl）,07,仅摘要,背景 / 底层真机柔顺控制软件栈参考（`ForceRFT`、`LeCo` 等 2026 工作均受其架构启发）
+IndustReal,2023,Robotics: Science and Systems (RSS) 2023（arXiv:2305.17110）,https://arxiv.org/abs/2305.17110,已开源（集成入 Isaac Gym / Isaac Lab）,07,全文,经典标杆（展示顶会工业装配 sim-to-real 如何把仿真接触引擎、底层 TSI 阻抗控制器和真机验证紧密咬合）
+Factory,2022,Robotics: Science and Systems (RSS) 2022（arXiv:2205.03532）,https://arxiv.org/abs/2205.03532,已开源（Isaac Gym / Isaac Lab）,07,全文,背景 / 基准参考（提供“纯仿真+核心引擎算法贡献”获 RSS 接收的典范，同时也提前警示了薄壳网格接触仿真之难）
+Bogdanovic VIC,2020,"IEEE Robotics and Automation Letters (RA-L), Vol. 5, No. 4, pp. 6129–6136（2020）",https://doi.org/10.1109/lra.2020.3011379,未公开,07,仅摘要,奠基证据（支撑接触装配策略输出端应采用变阻抗/柔顺参数化而非裸位置指令）
+NIST ATB,2020,"IEEE Robotics and Automation Letters (RA-L), Vol. 5, No. 2, pp. 883–889（2020）",https://doi.org/10.1109/lra.2020.2965869,官方开源全套任务板 CAD 与评测协议,07,仅摘要,工业基准标杆（若未来构建弱刚性装配实体测试台，应参考 NIST ATB 的模块化开源 CAD + 标准化评分设计）
+VICES,2019,IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2019（arXiv:1906.08880）,https://arxiv.org/abs/1906.08880,已开源,07,仅摘要,奠基文献（也是脉络二中 `ACP`、`CompVLA`、`PaCo-VLA`、`CC-VLA` 共同的动作空间思想源头）
