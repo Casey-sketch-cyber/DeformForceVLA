@@ -23,6 +23,10 @@ idea 论证阶段：任务 01 文献树已合并（PR #1）；Claude 的可行�
 
 ## 工作记录
 
+### 2026-12-06 · claude · main（审查 PR #2）
+- **完成**：审查并合并任务 03 第 1 批（三处修订与 TA-VLA Table 5、`2611.34422` 引言已对照原文复核；10 张图逐张渲染检查，图 2 数字手算一致）。
+- **未完成**：Notion 本体未能打开，仅审仓库镜像。
+
 ### 2026-12-06 · gemini · gemini/notion-01-overview（任务 03 第 1 批 + PR #1 三处小修）
 - **完成**：
   - 修复 PR #1 审查指出的三处小问题：① `Can Visual World Models See Force?`（`2611.34422`）核实正文 Sec. 1 明确探查 13 个模型，补全出处并删去“盖棺定论”等过强表述；② `literature/reviewer-analysis.md` 弱点 4 明确 `Flexibility-Aware Manipulation` 研究机械臂自身柔性连杆 + 分布式 IMU，仅作模态可观性理论旁证；③ `literature/06-intermediate-representations.md` 正面证据补入 `TA-VLA`（Sec. 5、Table 5）辅助预测未来力矩显著提点（23/100 → 64/100，+obs+obj 达 86/100）的实证。
