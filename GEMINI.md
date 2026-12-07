@@ -1,6 +1,6 @@
 # 给 Gemini 的说明
 
-> **当前任务（2026-12-06）：任务 01，文献树调研。** 先读根目录 `AGENTS.md`，再读 `docs/IDEA.md`，然后严格按 `tasks/01-literature-tree.md` 执行。分支用 `gemini/literature-tree`（可按脉络拆成 `gemini/literature-<编号>` 多个分支，分别开 PR）。
+> **当前任务（2026-12-06）：任务 03，在 Notion 上整理学习材料（共四批）。** 先读根目录 `AGENTS.md` 和 `docs/PROGRESS.md`，然后严格按 `tasks/03-notion-curriculum.md` 执行，从第 1 批（分支 `gemini/notion-01-overview`）开始。每批一个 PR，合并后再做下一批。任务 01 已完成（PR #1）。
 
 ## 你的角色
 

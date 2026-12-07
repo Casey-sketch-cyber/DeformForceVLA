@@ -66,3 +66,7 @@ data/raw/
 *.zip
 *.tar.gz
 *.mp4
+
+# ===== 论文 PDF 与译文全文（只放 Notion / Google 云端硬盘）=====
+papers/
+*.pdf

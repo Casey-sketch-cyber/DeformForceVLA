@@ -19,6 +19,8 @@
 - `docs/figures/`：方案图等图片。
 - `tasks/`：任务说明，每个任务一个文件。
 - `literature/`：文献调研交付物（按脉络分文件）、定向问题回答、搜索记录、审稿人视角分析。
+- `notion/`：Notion 学习材料的导出、图源文件、notebook、译文校对记录。
+- `scripts/`：论文下载、译文检查等辅助脚本。
 - `docs/PROGRESS.md`、`docs/DECISIONS.md`、`docs/ARCHITECTURE.md`：进度、决策、结构。
 
 ## 内容规范（文献与分析）
@@ -45,4 +47,5 @@ https://github.com/Casey-sketch-cyber/paperwrite/blob/main/skills/research-paper
 8. **沟通**：始终用中文回复用户。
 
 ## 当前注意事项
-- 当前任务是 `tasks/01-literature-tree.md`（给 Gemini）。在这个任务合并、Claude 给出可行性判断之前，不要开始写代码或搭仿真。
+- 当前任务是 `tasks/03-notion-curriculum.md`（给 Gemini，分四批）。创新点尚未定稿（见 `docs/DECISIONS.md`），在任务 04 定稿之前不要开始写实验代码或搭仿真。
+- `notion/` 目录放 Notion 导出内容、图源文件和 notebook；论文 PDF 与中文全文只放 Notion 和项目所有者的 Google 云端硬盘，不进本仓库（仓库是公开的）。
