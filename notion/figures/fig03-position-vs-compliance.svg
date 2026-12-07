@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500">
+
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #1E293B; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 11.5px; fill: #334155; }
+      .tiny { font-size: 10.5px; fill: #64748B; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .caption { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="500" fill="#FAFBFC" rx="12"/>
+  <rect x="1" y="1" width="978" height="498" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+
+  <text x="32" y="40" class="title">图 3：卡槽对不准时，位置控制（硬顶）vs 柔顺控制（顺势让位）</text>
+  <text x="32" y="62" class="subtitle">贯穿示例：1 mm 铝板带着轻微横向偏心（例如 Δy = 2 mm）靠近卡槽倒角时的两种控制结果（示意，非真实数据）</text>
+
+  <!-- Left: Position Control -->
+  <rect x="28" y="84" width="450" height="356" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="28" y="84" width="450" height="38" rx="10" fill="#FEF2F2"/>
+  <text x="48" y="109" class="label" fill="#B91C1C">❌ 位置控制（v0 原方案裸位姿 a_t ∈ ℝ⁷）</text>
+
+  <!-- Rigid robot command -->
+  <rect x="145" y="140" width="90" height="28" rx="5" fill="#334155"/>
+  <text x="190" y="159" text-anchor="middle" class="badge">夹爪死锁轨迹</text>
+  <line x1="190" y1="168" x2="190" y2="202" stroke="#DC2626" stroke-width="3" marker-end="url(#arrow-red)"/>
+  <text x="202" y="190" class="tiny" font-weight="700" fill="#DC2626">继续垂直硬压！</text>
+
+  <!-- Buckled aluminum plate -->
+  <path d="M 190 168 C 145 218 225 258 184 306" fill="none" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+  <text x="64" y="246" class="small" font-weight="700" fill="#B91C1C">薄板被迫弓起</text>
+  <text x="64" y="264" class="tiny" fill="#B91C1C">屈曲 / 塑性折弯风险</text>
+
+  <!-- Slot with chamfer -->
+  <polygon points="150,310 194,310 206,332 206,380 150,380" fill="#64748B"/>
+  <polygon points="244,310 295,310 295,380 232,380 232,332" fill="#64748B"/>
+  <rect x="206" y="366" width="26" height="14" fill="#94A3B8"/>
+  <circle cx="185" cy="308" r="7" fill="#DC2626"/>
+  <text x="305" y="328" class="small" font-weight="700" fill="#B91C1C">撞在槽口边缘卡死</text>
+  <text x="305" y="346" class="tiny">接触力急剧飙升</text>
+  <text x="305" y="362" class="tiny">触发过载急停或压损构件</text>
+
+  <!-- Summary pill -->
+  <rect x="46" y="394" width="414" height="34" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="253" y="416" text-anchor="middle" class="small" fill="#991B1B">原理：不管遇到多大阻力，控制器都拼命消除位置误差 → 强行对抗</text>
+
+  <!-- Right: Compliance Control -->
+  <rect x="502" y="84" width="450" height="356" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="502" y="84" width="450" height="38" rx="10" fill="#F0FDF4"/>
+  <text x="522" y="109" class="label" fill="#15803D">✓ 柔顺控制（阻抗 / 导纳 / 混合力位）</text>
+
+  <!-- Virtual spring-damper visualization -->
+  <rect x="650" y="138" width="90" height="28" rx="5" fill="#0D9488"/>
+  <text x="695" y="157" text-anchor="middle" class="badge">柔顺末端</text>
+  <!-- Lateral soft spring icon -->
+  <polyline points="560,152 575,152 582,142 592,162 602,142 612,162 622,142 630,152 650,152" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+  <text x="546" y="182" class="tiny" font-weight="700" fill="#0F766E">横向低刚度 K_y（易让位）</text>
+  <!-- Axial controlled force arrow -->
+  <line x1="755" y1="152" x2="755" y2="204" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <text x="765" y="176" class="tiny" font-weight="700" fill="#1D4ED8">轴向限力轻推</text>
+  <text x="765" y="192" class="tiny" fill="#1D4ED8">（不超形变红线）</text>
+
+  <!-- Gently guided plate sliding into slot -->
+  <path d="M 695 166 Q 705 245 715 348" fill="none" stroke="#0D9488" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Lateral yield arrow -->
+  <line x1="680" y1="260" x2="718" y2="260" stroke="#15803D" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <text x="544" y="255" class="small" font-weight="700" fill="#15803D">遇倒角反力自动侧移</text>
+  <text x="544" y="273" class="tiny" fill="#15803D">板身保持轻微可控弹性弯曲</text>
+
+  <!-- Slot with chamfer -->
+  <polygon points="646,310 690,310 702,332 702,380 646,380" fill="#64748B"/>
+  <polygon points="740,310 791,310 791,380 728,380 728,332" fill="#64748B"/>
+  <rect x="702" y="366" width="26" height="14" fill="#94A3B8"/>
+  <text x="802" y="330" class="small" font-weight="700" fill="#15803D">沿倒角滑入槽内</text>
+  <text x="802" y="348" class="tiny">接触力保持安全低值</text>
+  <text x="802" y="364" class="tiny">到位且无残余过变形</text>
+
+  <!-- Summary pill -->
+  <rect x="520" y="394" width="414" height="34" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="727" y="416" text-anchor="middle" class="small" fill="#166534">原理：F = K(x_d - x) + D(v_d - v)，让机械臂像有弹性的手腕一样顺势对中</text>
+
+  <text x="32" y="472" class="caption">图注：对比位置控制与柔顺控制在薄板错位接触时的行为差异。文献实证（Wrench-ACT、ForceVLA2、Delicate Snap-Fit）表明，接触装配缺少柔顺输出极易卡死或过载。</text>
+
+</svg>
