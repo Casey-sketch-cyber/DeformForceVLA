@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="620" viewBox="0 0 1020 620">
+
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #1E293B; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 11.5px; fill: #334155; }
+      .tiny { font-size: 10.5px; fill: #64748B; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .caption { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1020" height="620" fill="#FAFBFC" rx="12"/>
+  <rect x="1" y="1" width="1018" height="618" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+
+  <text x="32" y="38" class="title">图 6：DeformForceVLA 相关七条研究脉络的演进时间线（1997–2026）</text>
+  <text x="32" y="60" class="subtitle">涵盖 154 篇已核验文献的核心里程碑节点，以及各脉络汇向本项目的交叉点（时间轴为非均匀分期示意）</text>
+
+  <!-- Time column headers -->
+  <rect x="190" y="76" width="155" height="26" rx="4" fill="#E2E8F0"/>
+  <text x="267" y="94" text-anchor="middle" class="tiny" font-weight="700">奠基期（1997–2022）</text>
+  <rect x="355" y="76" width="175" height="26" rx="4" fill="#DBEAFE"/>
+  <text x="442" y="94" text-anchor="middle" class="tiny" font-weight="700" fill="#1D4ED8">成型期（2023–2024）</text>
+  <rect x="540" y="76" width="185" height="26" rx="4" fill="#EDE9FE"/>
+  <text x="632" y="94" text-anchor="middle" class="tiny" font-weight="700" fill="#6D28D9">爆发期（2025）</text>
+  <rect x="735" y="76" width="255" height="26" rx="4" fill="#FEF3C7"/>
+  <text x="862" y="94" text-anchor="middle" class="tiny" font-weight="700" fill="#B45309">最新前沿与反思（2026）</text>
+
+  <!-- Swimlane helper rows -->
+  <!-- Row 1: Track 1 -->
+  <rect x="28" y="112" width="152" height="56" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="104" y="136" text-anchor="middle" class="small" font-weight="700" fill="#1D4ED8">脉络一</text>
+  <text x="104" y="154" text-anchor="middle" class="tiny" fill="#1E40AF">VLA 策略底座</text>
+  <line x1="190" y1="140" x2="985" y2="140" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="195" y="118" width="145" height="44" rx="5" fill="#FFFFFF" stroke="#2563EB"/><text x="267" y="137" text-anchor="middle" class="tiny" font-weight="700">RT-1 (22)</text><text x="267" y="153" text-anchor="middle" class="tiny">大规模策略雏形</text>
+  <rect x="358" y="118" width="170" height="44" rx="5" fill="#FFFFFF" stroke="#2563EB"/><text x="443" y="137" text-anchor="middle" class="tiny" font-weight="700">DP / RT-2 / OpenVLA / π₀</text><text x="443" y="153" text-anchor="middle" class="tiny">扩散→流匹配 VLA 范式</text>
+  <rect x="542" y="118" width="180" height="44" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/><text x="632" y="137" text-anchor="middle" class="tiny" font-weight="700" fill="#1E3A8A">SmolVLA-450M / π₀.₅</text><text x="632" y="153" text-anchor="middle" class="tiny">轻量单卡 VLA + OpenVLA-OFT</text>
+  <rect x="738" y="118" width="250" height="44" rx="5" fill="#FFFBEB" stroke="#D97706"/><text x="863" y="137" text-anchor="middle" class="tiny" font-weight="700" fill="#92400E">Small VLA PayOff / Can VWM See Force?</text><text x="863" y="153" text-anchor="middle" class="tiny">反思：冻结视觉脆弱、视觉看不出力</text>
+
+  <!-- Row 2: Track 2 -->
+  <rect x="28" y="178" width="152" height="56" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="104" y="202" text-anchor="middle" class="small" font-weight="700" fill="#B91C1C">脉络二（核心竞争）</text>
+  <text x="104" y="220" text-anchor="middle" class="tiny" fill="#991B1B">力/触觉 VLA</text>
+  <line x1="190" y1="206" x2="985" y2="206" stroke="#FCA5A5" stroke-width="2"/>
+  <rect x="358" y="184" width="170" height="44" rx="5" fill="#FFFFFF" stroke="#DC2626"/><text x="443" y="203" text-anchor="middle" class="tiny" font-weight="700">ACP (24)</text><text x="443" y="219" text-anchor="middle" class="tiny">扩散策略+自适应柔顺</text>
+  <rect x="542" y="184" width="180" height="44" rx="5" fill="#FEE2E2" stroke="#DC2626"/><text x="632" y="203" text-anchor="middle" class="tiny" font-weight="700" fill="#991B1B">ForceVLA / TA-VLA / RDP</text><text x="632" y="219" text-anchor="middle" class="tiny">FACTR / FuSe / VTLA 齐发</text>
+  <rect x="738" y="184" width="250" height="44" rx="5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/><text x="863" y="203" text-anchor="middle" class="tiny" font-weight="700" fill="#991B1B">ForceVLA2 / CompVLA / FM-VLA</text><text x="863" y="219" text-anchor="middle" class="tiny">+ SmolVLA 4先例 + FiLM/FORTH/TacInno</text>
+
+  <!-- Row 3: Track 3 -->
+  <rect x="28" y="244" width="152" height="56" rx="6" fill="#F0FDFA" stroke="#0D9488"/>
+  <text x="104" y="268" text-anchor="middle" class="small" font-weight="700" fill="#0F766E">脉络三</text>
+  <text x="104" y="286" text-anchor="middle" class="tiny" fill="#115E59">弱刚性装配与 DOM</text>
+  <line x1="190" y1="272" x2="985" y2="272" stroke="#99F6E4" stroke-width="2"/>
+  <rect x="195" y="250" width="145" height="44" rx="5" fill="#FFFFFF" stroke="#0D9488"/><text x="267" y="269" text-anchor="middle" class="tiny" font-weight="700">Liu&amp;Hu (97) / Wen (19)</text><text x="267" y="285" text-anchor="middle" class="tiny">航空薄壁 MIC / 残余应力</text>
+  <rect x="358" y="250" width="170" height="44" rx="5" fill="#FFFFFF" stroke="#0D9488"/><text x="443" y="269" text-anchor="middle" class="tiny" font-weight="700">Guo (23) / DeformerNet</text><text x="443" y="285" text-anchor="middle" class="tiny">可控装配 + 视觉点云伺服</text>
+  <rect x="542" y="250" width="180" height="44" rx="5" fill="#FFFFFF" stroke="#0D9488"/><text x="632" y="269" text-anchor="middle" class="tiny" font-weight="700">Delicate Snap-Fit / RL-FFC</text><text x="632" y="285" text-anchor="middle" class="tiny">弹性卡扣变阻抗 / 排线插装</text>
+  <rect x="738" y="250" width="250" height="44" rx="5" fill="#CCFBF1" stroke="#0F766E"/><text x="863" y="269" text-anchor="middle" class="tiny" font-weight="700" fill="#115E59">FORM / HermiteTwin / FabricBench</text><text x="863" y="285" text-anchor="middle" class="tiny">材料律辨识 + 薄壳孪生（仍缺 VLA）</text>
+
+  <!-- Row 4: Track 4 -->
+  <rect x="28" y="310" width="152" height="56" rx="6" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="104" y="334" text-anchor="middle" class="small" font-weight="700" fill="#6D28D9">脉络四</text>
+  <text x="104" y="352" text-anchor="middle" class="tiny" fill="#5B21B6">形变状态估计</text>
+  <line x1="190" y1="338" x2="985" y2="338" stroke="#DDD6FE" stroke-width="2"/>
+  <rect x="195" y="316" width="145" height="44" rx="5" fill="#FFFFFF" stroke="#7C3AED"/><text x="267" y="335" text-anchor="middle" class="tiny" font-weight="700">Cosserat / VIRDO++ (22)</text><text x="267" y="351" text-anchor="middle" class="tiny">解析杆 → 视触觉隐式形变场</text>
+  <rect x="358" y="316" width="170" height="44" rx="5" fill="#FFFFFF" stroke="#7C3AED"/><text x="443" y="335" text-anchor="middle" class="tiny" font-weight="700">NDCF (23) / NeuralFeels (24)</text><text x="443" y="351" text-anchor="middle" class="tiny">零样本迁移 + 遮挡提精 94%</text>
+  <rect x="542" y="316" width="180" height="44" rx="5" fill="#FFFFFF" stroke="#7C3AED"/><text x="632" y="335" text-anchor="middle" class="tiny" font-weight="700">ViTaSCOPE / PhysTwin (25)</text><text x="632" y="351" text-anchor="middle" class="tiny">手内隐式场 / 视频逆物理</text>
+  <rect x="738" y="316" width="250" height="44" rx="5" fill="#EDE9FE" stroke="#6D28D9"/><text x="863" y="335" text-anchor="middle" class="tiny" font-weight="700" fill="#5B21B6">cRVAE / SOFA GNN / Tactile DLO</text><text x="863" y="351" text-anchor="middle" class="tiny">10-100 Hz 前馈加速（仍未接 VLA）</text>
+
+  <!-- Row 5: Track 5 -->
+  <rect x="28" y="376" width="152" height="56" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="104" y="400" text-anchor="middle" class="small" font-weight="700" fill="#B45309">脉络五</text>
+  <text x="104" y="418" text-anchor="middle" class="tiny" fill="#92400E">仿真与 Sim-to-Real</text>
+  <line x1="190" y1="404" x2="985" y2="404" stroke="#FDE68A" stroke-width="2"/>
+  <rect x="195" y="382" width="145" height="44" rx="5" fill="#FFFFFF" stroke="#D97706"/><text x="267" y="401" text-anchor="middle" class="tiny" font-weight="700">SOFA (12) / SoftGym (20)</text><text x="267" y="417" text-anchor="middle" class="tiny">CPU FEM vs PBD 粒子</text>
+  <rect x="358" y="382" width="170" height="44" rx="5" fill="#FFFFFF" stroke="#D97706"/><text x="443" y="401" text-anchor="middle" class="tiny" font-weight="700">DaXBench / LapGym (23)</text><text x="443" y="417" text-anchor="middle" class="tiny">可微物理 / SOFA 手术 RL</text>
+  <rect x="542" y="382" width="180" height="44" rx="5" fill="#FFFFFF" stroke="#D97706"/><text x="632" y="401" text-anchor="middle" class="tiny" font-weight="700">Isaac Lab / Genesis / Newton</text><text x="632" y="417" text-anchor="middle" class="tiny">全 GPU 并发 + 光追渲染</text>
+  <rect x="738" y="382" width="250" height="44" rx="5" fill="#FEF3C7" stroke="#B45309"/><text x="863" y="401" text-anchor="middle" class="tiny" font-weight="700" fill="#92400E">FLASH / ETac / SimuGuard / ManiPhysics</text><text x="863" y="417" text-anchor="middle" class="tiny">GPU FEM + 接触伪影与损伤审计</text>
+
+  <!-- Row 6: Track 6 -->
+  <rect x="28" y="442" width="152" height="56" rx="6" fill="#F0F9FF" stroke="#0284C7"/>
+  <text x="104" y="466" text-anchor="middle" class="small" font-weight="700" fill="#0369A1">脉络六</text>
+  <text x="104" y="484" text-anchor="middle" class="tiny" fill="#075985">显式物理中间表征</text>
+  <line x1="190" y1="470" x2="985" y2="470" stroke="#BAE6FD" stroke-width="2"/>
+  <rect x="195" y="448" width="145" height="44" rx="5" fill="#FFFFFF" stroke="#0284C7"/><text x="267" y="467" text-anchor="middle" class="tiny" font-weight="700">RMA (RSS 21)</text><text x="267" y="483" text-anchor="middle" class="tiny">特权物理隐码在线回归</text>
+  <rect x="358" y="448" width="170" height="44" rx="5" fill="#FFFFFF" stroke="#0284C7"/><text x="443" y="467" text-anchor="middle" class="tiny" font-weight="700">Visual Dexterity / 3D-VLA</text><text x="443" y="483" text-anchor="middle" class="tiny">特权蒸馏 + 3D 世界模型</text>
+  <rect x="542" y="448" width="180" height="44" rx="5" fill="#FFFFFF" stroke="#0284C7"/><text x="632" y="467" text-anchor="middle" class="tiny" font-weight="700">UP / World / DreamVLA</text><text x="632" y="483" text-anchor="middle" class="tiny">未来状态预测 + 块注意隔离</text>
+  <rect x="738" y="448" width="250" height="44" rx="5" fill="#E0F2FE" stroke="#0369A1"/><text x="863" y="467" text-anchor="middle" class="tiny" font-weight="700" fill="#0C4A6E">MetricBridge / PhysVLA / ZeroTouch</text><text x="863" y="483" text-anchor="middle" class="tiny">物理量纲接口 + 推理期筛选护栏</text>
+
+  <!-- Row 7: Track 7 -->
+  <rect x="28" y="508" width="152" height="56" rx="6" fill="#F0FDF4" stroke="#16A34A"/>
+  <text x="104" y="532" text-anchor="middle" class="small" font-weight="700" fill="#15803D">脉络七</text>
+  <text x="104" y="550" text-anchor="middle" class="tiny" fill="#166534">学习 + 柔顺控制</text>
+  <line x1="190" y1="536" x2="985" y2="536" stroke="#BBF7D0" stroke-width="2"/>
+  <rect x="195" y="514" width="145" height="44" rx="5" fill="#FFFFFF" stroke="#16A34A"/><text x="267" y="533" text-anchor="middle" class="tiny" font-weight="700">VICES / NIST / Factory</text><text x="267" y="549" text-anchor="middle" class="tiny">变阻抗动作空间 + 基准</text>
+  <rect x="358" y="514" width="170" height="44" rx="5" fill="#FFFFFF" stroke="#16A34A"/><text x="443" y="533" text-anchor="middle" class="tiny" font-weight="700">IndustReal (23) / HIL-SERL</text><text x="443" y="549" text-anchor="middle" class="tiny">工业装配迁移 + 真机在线 RL</text>
+  <rect x="542" y="514" width="180" height="44" rx="5" fill="#FFFFFF" stroke="#16A34A"/><text x="632" y="533" text-anchor="middle" class="tiny" font-weight="700">Funnel Peg-in-Hole (25)</text><text x="632" y="549" text-anchor="middle" class="tiny">柔顺漏斗收敛不确定性</text>
+  <rect x="738" y="514" width="250" height="44" rx="5" fill="#DCFCE7" stroke="#15803D"/><text x="863" y="533" text-anchor="middle" class="tiny" font-weight="700" fill="#14532D">Wrench-ACT / LeCo / Compliance for Free</text><text x="863" y="549" text-anchor="middle" class="tiny">主动柔顺输出（仍以刚体工件为主）</text>
+
+  <text x="32" y="596" class="caption">图注：七条脉络从 1997 至 2026 年的演进里程碑汇总。可见 2026 年脉络二（刚体力觉 VLA）已成红海，而脉络三/四与脉络二/七之间仍存在“弱刚性构件闭环 VLA”交叉空白。</text>
+
+</svg>

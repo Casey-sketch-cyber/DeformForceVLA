@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #1E293B; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 11.5px; fill: #334155; }
+      .tiny { font-size: 10.5px; fill: #64748B; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .caption { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="560" fill="#FAFBFC" rx="12"/>
+  <rect x="1" y="1" width="978" height="558" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+
+  <text x="32" y="40" class="title">图 1：机械臂把 1 mm 铝板插入卡槽的硬件组成与闭环信号流</text>
+  <text x="32" y="62" class="subtitle">贯穿示例：相机看全局外观，六维力传感器测手腕受力历史，策略综合后输出控制指令（示意，非真实测量数据）</text>
+
+  <!-- Left panel: Physical scene -->
+  <rect x="28" y="82" width="550" height="420" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="46" y="108" class="label" fill="#0F172A">物理装配现场（空间布局）</text>
+
+  <!-- Workbench -->
+  <rect x="48" y="438" width="510" height="36" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="64" y="460" class="small" fill="#475569">实验台面 / 刚性底座</text>
+
+  <!-- Robot base -->
+  <rect x="78" y="392" width="76" height="46" rx="6" fill="#334155"/>
+  <text x="116" y="420" text-anchor="middle" class="badge">基座</text>
+
+  <!-- Robot links -->
+  <line x1="116" y1="392" x2="155" y2="270" stroke="#475569" stroke-width="18" stroke-linecap="round"/>
+  <line x1="155" y1="270" x2="295" y2="215" stroke="#64748B" stroke-width="15" stroke-linecap="round"/>
+  <line x1="295" y1="215" x2="365" y2="255" stroke="#475569" stroke-width="12" stroke-linecap="round"/>
+  <!-- Joints -->
+  <circle cx="116" cy="392" r="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="155" cy="270" r="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="295" cy="215" r="10" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="42" y="218" class="label" fill="#1E293B">6/7 轴机械臂</text>
+  <text x="42" y="236" class="tiny">自带关节角 x_t（本体）</text>
+
+  <!-- Third-person camera -->
+  <g transform="translate(462,115)">
+    <rect x="0" y="0" width="84" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <circle cx="18" cy="18" r="8" fill="#2563EB"/>
+    <text x="32" y="16" class="small" font-weight="700" fill="#1D4ED8">全局相机</text>
+    <text x="32" y="30" class="tiny" fill="#2563EB">RGB 图像</text>
+  </g>
+  <polygon points="462,148 340,340 530,360" fill="#2563EB" fill-opacity="0.06" stroke="#93C5FD" stroke-dasharray="4,4"/>
+
+  <!-- 6D F/T sensor -->
+  <rect x="352" y="252" width="40" height="22" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.8"/>
+  <text x="404" y="258" class="label" fill="#B45309">六维力传感器 (6D F/T)</text>
+  <text x="404" y="274" class="tiny" fill="#92400E">测手腕 3 轴力 + 3 轴力矩 F_t</text>
+
+  <!-- Wrist camera -->
+  <rect x="325" y="262" width="24" height="14" rx="3" fill="#2563EB"/>
+  <text x="234" y="272" class="tiny" font-weight="700" fill="#1D4ED8">腕部相机 (近景)</text>
+
+  <!-- End-effector / Gripper -->
+  <rect x="357" y="274" width="30" height="18" rx="3" fill="#0F172A"/>
+  <rect x="359" y="292" width="8" height="22" rx="2" fill="#334155"/>
+  <rect x="377" y="292" width="8" height="22" rx="2" fill="#334155"/>
+  <text x="404" y="302" class="label" fill="#0F172A">末端执行器 (夹爪)</text>
+  <text x="404" y="318" class="tiny">夹持铝板上端</text>
+
+  <!-- Deformable 1mm Aluminum Plate (slightly bent in contact) -->
+  <path d="M 372 308 Q 373 356 410 398" fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 372 308 L 372 406" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="172" y="352" class="label" fill="#0F766E">1 mm 铝板（弱刚性构件）</text>
+  <text x="172" y="370" class="tiny" fill="#0F766E">虚线=未受力位，实线=受压弯曲</text>
+  <!-- Deflection arrow -->
+  <line x1="375" y1="392" x2="404" y2="392" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="312" y="422" class="tiny" font-weight="700" fill="#DC2626">弹性挠度 δ</text>
+
+  <!-- Slot fixture -->
+  <rect x="406" y="392" width="22" height="46" rx="2" fill="#64748B"/>
+  <rect x="454" y="392" width="22" height="46" rx="2" fill="#64748B"/>
+  <rect x="428" y="424" width="26" height="14" fill="#94A3B8"/>
+  <text x="484" y="410" class="label" fill="#334155">目标卡槽</text>
+  <text x="484" y="426" class="tiny">存在间隙公差</text>
+  <!-- Contact force arrow -->
+  <circle cx="412" cy="398" r="5" fill="#DC2626"/>
+  <line x1="418" y1="396" x2="446" y2="372" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="448" y="366" class="tiny" font-weight="700" fill="#DC2626">接触反力传回手腕</text>
+
+  <!-- Right panel: Closed-loop signal flow -->
+  <rect x="602" y="82" width="350" height="420" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="620" y="108" class="label" fill="#0F172A">控制闭环信号流（每步循环）</text>
+
+  <!-- Sensor boxes -->
+  <rect x="622" y="124" width="146" height="54" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="695" y="146" text-anchor="middle" class="label" fill="#1D4ED8">视觉图像 I_t</text>
+  <text x="695" y="164" text-anchor="middle" class="tiny">全局 + 腕部 RGB (10-30 Hz)</text>
+
+  <rect x="784" y="124" width="148" height="54" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="858" y="146" text-anchor="middle" class="label" fill="#B45309">接触力历史 F_{t-k:t}</text>
+  <text x="858" y="164" text-anchor="middle" class="tiny">腕部 6D 力/力矩序列 (高频)</text>
+
+  <rect x="622" y="190" width="310" height="42" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="777" y="216" text-anchor="middle" class="label" fill="#334155">本体/运动状态 x_{t-k:t}（末端位姿 + 关节角）</text>
+
+  <!-- Arrows into Perception / Policy -->
+  <line x1="695" y1="178" x2="695" y2="190" stroke="#2563EB" stroke-width="1.6"/>
+  <line x1="858" y1="178" x2="858" y2="190" stroke="#D97706" stroke-width="1.6"/>
+  <line x1="777" y1="232" x2="777" y2="256" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Deformation state estimation box -->
+  <rect x="622" y="260" width="310" height="62" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="777" y="284" text-anchor="middle" class="label" fill="#0F766E">形变与物理状态表征 z_t（研究焦点）</text>
+  <text x="777" y="305" text-anchor="middle" class="tiny">从视+力历史推断：铝板弯了多少、刚度多大、距红线多远</text>
+
+  <line x1="777" y1="322" x2="777" y2="346" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- VLA Policy box -->
+  <rect x="622" y="350" width="310" height="62" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="777" y="374" text-anchor="middle" class="label" fill="#6D28D9">VLA 策略 + 柔顺控制层</text>
+  <text x="777" y="395" text-anchor="middle" class="tiny">结合语言指令生成下一步动作 a_t（位姿 + 期望柔顺/力）</text>
+
+  <line x1="777" y1="412" x2="777" y2="436" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-purple)"/>
+
+  <!-- Robot execution box -->
+  <rect x="622" y="440" width="310" height="46" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="777" y="468" text-anchor="middle" class="label" fill="#B91C1C">驱动机械臂调整位姿 → 改变铝板接触与形变</text>
+
+  <!-- Feedback loop arrow -->
+  <path d="M 622 463 L 592 463 L 592 152 L 618 152" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+
+  <text x="32" y="534" class="caption">图注：本图以“把 1 mm 铝板插入卡槽”为例，展示了视觉相机、腕部六维力传感器、末端夹爪与弹性构件的空间关系，以及从感知到动作执行的闭环数据流。</text>
+
+</svg>

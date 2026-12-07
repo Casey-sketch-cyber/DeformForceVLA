@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="610" viewBox="0 0 980 610">
+
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #1E293B; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 11.5px; fill: #334155; }
+      .tiny { font-size: 10.5px; fill: #64748B; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .caption { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="610" fill="#FAFBFC" rx="12"/>
+  <rect x="1" y="1" width="978" height="608" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+
+  <text x="32" y="38" class="title">图 7：竞争地图 — 现有工作在“对象柔性 × 力与形变深度”二维空间的分布</text>
+  <text x="32" y="60" class="subtitle">定性定位示意（坐标为领域维度分级，非定量实测值）；一眼看清红海竞争区、v0 位置与真实空白区</text>
+
+  <!-- Plot canvas -->
+  <rect x="120" y="84" width="820" height="430" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Subtle quadrant/band shading -->
+  <!-- Red sea zone: Rigid + Single/Hist Force VLA -->
+  <rect x="130" y="196" width="280" height="190" rx="10" fill="#FEE2E2" fill-opacity="0.55" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="144" y="216" class="small" font-weight="700" fill="#B91C1C">🔥 2025–2026 红海竞争区（95+ 篇）</text>
+  <text x="144" y="232" class="tiny" fill="#991B1B">刚体接触 + 单帧力/力历史 VLA</text>
+
+  <!-- Real Gap zone: Top right -->
+  <rect x="688" y="122" width="244" height="122" rx="12" fill="#CCFBF1" fill-opacity="0.65" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <text x="810" y="144" text-anchor="middle" class="label" fill="#0F766E">★ 真实交叉空白区</text>
+  <text x="810" y="164" text-anchor="middle" class="tiny" fill="#115E59">弱刚性结构构件（薄板/梁/舱门）</text>
+  <text x="810" y="180" text-anchor="middle" class="tiny" fill="#115E59">× 力–位移历史在线辨识显式形变</text>
+  <text x="810" y="196" text-anchor="middle" class="tiny" fill="#115E59">× 柔顺 VLA 闭环装配与安全约束</text>
+  <text x="810" y="218" text-anchor="middle" class="tiny" font-weight="700" fill="#0F766E">（截至 2026-12 四项全具备 = 0 篇）</text>
+
+  <!-- Grid dividers -->
+  <!-- X-axis bands -->
+  <line x1="420" y1="84" x2="420" y2="514" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="645" y1="84" x2="645" y2="514" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <!-- Y-axis bands -->
+  <line x1="120" y1="192" x2="940" y2="192" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="120" y1="300" x2="940" y2="300" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="120" y1="408" x2="940" y2="408" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- Axes arrows -->
+  <line x1="120" y1="514" x2="950" y2="514" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <line x1="120" y1="514" x2="120" y2="74" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+
+  <!-- X-axis labels -->
+  <text x="270" y="538" text-anchor="middle" class="small" font-weight="700">刚体构件 / 轴孔插装</text>
+  <text x="532" y="538" text-anchor="middle" class="small" font-weight="700">日常软物 / 易碎品 / 布料绳索</text>
+  <text x="792" y="538" text-anchor="middle" class="small" font-weight="700" fill="#0F766E">弱刚性工程结构件（薄板 / 梁 / 舱门）</text>
+  <text x="532" y="560" text-anchor="middle" class="tiny" fill="#475569">横轴：操作对象从刚体到弱刚性弹性结构 →</text>
+
+  <!-- Y-axis labels -->
+  <text x="110" y="460" text-anchor="end" class="small" font-weight="700">无力觉</text>
+  <text x="110" y="476" text-anchor="end" class="tiny">纯视觉/本体</text>
+
+  <text x="110" y="352" text-anchor="end" class="small" font-weight="700">单帧力/触觉</text>
+  <text x="110" y="368" text-anchor="end" class="tiny">或静态力控</text>
+
+  <text x="110" y="244" text-anchor="end" class="small" font-weight="700">力/触觉历史</text>
+  <text x="110" y="260" text-anchor="end" class="tiny">时序记忆/门控</text>
+
+  <text x="110" y="136" text-anchor="end" class="small" font-weight="700" fill="#0F766E">力历史 +</text>
+  <text x="110" y="152" text-anchor="end" class="small" font-weight="700" fill="#0F766E">显式形变表征</text>
+
+  <!-- Data points: VLA / Policy (blue circles), Perception/Planning non-VLA (purple squares), Manufacturing offline (gray triangles) -->
+  <!-- Bottom row: No Force -->
+  <circle cx="195" cy="462" r="6" fill="#2563EB"/><text x="205" y="466" class="tiny" font-weight="700">SmolVLA / π₀ / OpenVLA</text>
+  <circle cx="440" cy="468" r="6" fill="#2563EB"/><text x="450" y="472" class="tiny">ClothDojo / FabricBench (布料)</text>
+  <circle cx="668" cy="468" r="6" fill="#2563EB"/><text x="678" y="472" class="tiny">RL-FFC (排线纯视觉)</text>
+  <polygon points="818,442 826,456 810,456" fill="#64748B"/><text x="831" y="454" class="tiny">Manohar / Sun (离线扫描)</text>
+
+  <!-- Row 2: Single-frame force/tactile -->
+  <circle cx="170" cy="355" r="6" fill="#DC2626"/><text x="180" y="359" class="tiny" font-weight="700">ForceVLA / ForceVLA2</text>
+  <circle cx="170" cy="378" r="6" fill="#DC2626"/><text x="180" y="382" class="tiny">CompVLA / FiLM-VLA / Wrench-ACT</text>
+  <circle cx="458" cy="355" r="6" fill="#2563EB"/><text x="468" y="359" class="tiny">Tactile-VLA / FACTR / RDP</text>
+  <circle cx="458" cy="378" r="6" fill="#2563EB"/><text x="468" y="382" class="tiny">ZeroTouch / HapticVLA (易碎抓持)</text>
+  <polygon points="735,345 743,359 727,359" fill="#64748B"/><text x="748" y="357" class="tiny">Guo / Wen / Li (离线FEM/经典控制)</text>
+  <rect x="680" y="372" width="11" height="11" fill="#7C3AED"/><text x="696" y="382" class="tiny">VIRDO (静态仿真感知)</text>
+
+  <!-- Row 3: Force/tactile history -->
+  <circle cx="170" cy="256" r="6" fill="#DC2626"/><text x="180" y="260" class="tiny" font-weight="700">TA-VLA / FM-VLA / CC-VLA</text>
+  <circle cx="170" cy="279" r="6" fill="#DC2626"/><text x="180" y="283" class="tiny">CoRA-VTLA / VT-Bridge / MIM-VLA</text>
+  <circle cx="458" cy="252" r="6" fill="#2563EB"/><text x="468" y="256" class="tiny">TaF-VLA / RT²C (日常软物)</text>
+  <circle cx="580" cy="278" r="6" fill="#2563EB"/><text x="590" y="282" class="tiny">FORTH (薄壳防压溃抓持)</text>
+  <rect x="748" y="254" width="11" height="11" fill="#7C3AED"/><text x="764" y="264" class="tiny">Delicate Snap-Fit (非VLA卡扣)</text>
+
+  <!-- Row 4: Force history + Explicit deformation -->
+  <circle cx="220" cy="146" r="6" fill="#2563EB"/><text x="230" y="150" class="tiny">TacInno / GuidedVTLA (仅表面触觉)</text>
+  <rect x="448" y="136" width="11" height="11" fill="#7C3AED"/><text x="464" y="146" class="tiny" font-weight="700" fill="#5B21B6">VIRDO++ / NDCF / Tactile DLO</text>
+  <text x="464" y="161" class="tiny" fill="#64748B">（仅感知器，1.4 Hz，非 VLA 闭环）</text>
+  <rect x="448" y="176" width="11" height="11" fill="#7C3AED"/><text x="464" y="186" class="tiny" font-weight="700" fill="#5B21B6">FORM (物理辨识+规划，非VLA)</text>
+
+  <!-- v0 Current position marker + arrow to Real Gap -->
+  <circle cx="596" cy="222" r="9" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+  <rect x="440" y="202" width="144" height="36" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="512" y="218" text-anchor="middle" class="tiny" font-weight="700" fill="#B45309">原方案 v0 实际落点</text>
+  <text x="512" y="232" text-anchor="middle" class="tiny" fill="#92400E">定刚度单梁/裸位姿/纯仿真</text>
+  <path d="M 606 218 Q 648 205 684 188" fill="none" stroke="#D97706" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+  <text x="615" y="236" class="tiny" font-weight="700" fill="#B45309">升级方向 →</text>
+
+  <!-- Legend -->
+  <circle cx="145" cy="104" r="5" fill="#2563EB"/><text x="155" y="108" class="tiny">VLA / 学习策略</text>
+  <circle cx="250" cy="104" r="5" fill="#DC2626"/><text x="260" y="108" class="tiny">核心力觉 VLA 竞争者</text>
+  <rect x="385" y="99" width="10" height="10" fill="#7C3AED"/><text x="400" y="108" class="tiny">独立感知/规划（非 VLA）</text>
+  <polygon points="545,99 551,109 539,109" fill="#64748B"/><text x="556" y="108" class="tiny">航空制造离线 FEM / 经典控制</text>
+
+  <text x="32" y="592" class="caption">图注：竞争地图展示了现有工作在“对象从刚体到弱刚性”与“力信号及形变表征深度”两维的分布，明确标出 2026 红海区、v0 落点与真正的右上角交叉空白。</text>
+
+</svg>

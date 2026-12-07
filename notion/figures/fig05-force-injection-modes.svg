@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #1E293B; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 11.5px; fill: #334155; }
+      .tiny { font-size: 10.5px; fill: #64748B; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .caption { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="520" fill="#FAFBFC" rx="12"/>
+  <rect x="1" y="1" width="978" height="518" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+
+  <text x="32" y="40" class="title">图 5：把接触力信号接进 VLA 的四种主流方式对比</text>
+  <text x="32" y="62" class="subtitle">接入位置与融合机制决定了模型会不会“听见”力信号（汇总自 ForceVLA、TA-VLA、FiLM-VLA、ForceVLA2 原文）</text>
+
+  <!-- Card 1: Concat -->
+  <rect x="26" y="88" width="222" height="368" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="26" y="88" width="222" height="40" rx="10" fill="#FEF2F2"/>
+  <text x="137" y="113" text-anchor="middle" class="label" fill="#B91C1C">方式 1：状态直接拼接</text>
+  <rect x="52" y="144" width="170" height="38" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="137" y="167" text-anchor="middle" class="small" font-weight="700" fill="#B45309">[本体 x_t ; 力 F_t]</text>
+  <line x1="137" y1="182" x2="137" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="52" y="210" width="170" height="44" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="137" y="236" text-anchor="middle" class="small" font-weight="700" fill="#1D4ED8">送入冻结 VLM 前缀</text>
+  <line x1="137" y1="254" x2="137" y2="278" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="52" y="282" width="170" height="36" rx="6" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="137" y="305" text-anchor="middle" class="small" fill="#6D28D9">动作专家 → 动作</text>
+  <rect x="38" y="332" width="198" height="110" rx="6" fill="#FEF2F2"/>
+  <text x="48" y="352" class="tiny" font-weight="700" fill="#B91C1C">缺点（文献反复踩坑）：</text>
+  <text x="48" y="370" class="tiny" fill="#7F1D1D">• SmolVLA 单步仅 32 维装不下历史</text>
+  <text x="48" y="388" class="tiny" fill="#7F1D1D">• 易破坏冻结 VLM 特征分布</text>
+  <text x="48" y="406" class="tiny" fill="#7F1D1D">• 易被高维视觉淹没，推理无视外力</text>
+  <text x="48" y="426" class="tiny" fill="#64748B">见 ForceVLA、FiLM-VLA、TA-VLA</text>
+
+  <!-- Card 2: Post-VLM Token -->
+  <rect x="262" y="88" width="222" height="368" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="262" y="88" width="222" height="40" rx="10" fill="#EFF6FF"/>
+  <text x="373" y="113" text-anchor="middle" class="label" fill="#1D4ED8">方式 2：VLM 后独立 Token</text>
+  <rect x="288" y="144" width="170" height="44" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="373" y="164" text-anchor="middle" class="small" font-weight="700" fill="#1D4ED8">VLM（只吃图+文）</text>
+  <text x="373" y="180" text-anchor="middle" class="tiny">保持预训练语义完整</text>
+  <line x1="373" y1="188" x2="373" y2="210" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="280" y="214" width="186" height="44" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="373" y="233" text-anchor="middle" class="small" font-weight="700" fill="#B45309">力历史 MLP → 1 个 Token</text>
+  <text x="373" y="249" text-anchor="middle" class="tiny">直接拼进动作专家解码器</text>
+  <line x1="373" y1="258" x2="373" y2="278" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="288" y="282" width="170" height="36" rx="6" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="373" y="305" text-anchor="middle" class="small" fill="#6D28D9">动作专家 → 动作</text>
+  <rect x="274" y="332" width="198" height="110" rx="6" fill="#EFF6FF"/>
+  <text x="284" y="352" class="tiny" font-weight="700" fill="#1D4ED8">特点与代表工作：</text>
+  <text x="284" y="370" class="tiny" fill="#1E3A8A">• 保护 VLM 不被微调破坏</text>
+  <text x="284" y="388" class="tiny" fill="#1E3A8A">• 动作解码器对输入变化更敏感</text>
+  <text x="284" y="406" class="tiny" fill="#1E3A8A">• 简单轻量，小数据不易过拟合</text>
+  <text x="284" y="426" class="tiny" fill="#64748B">代表：TA-VLA (CoRL 25)、FM-VLA</text>
+
+  <!-- Card 3: FiLM Conditioning -->
+  <rect x="498" y="88" width="222" height="368" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="498" y="88" width="222" height="40" rx="10" fill="#F0FDFA"/>
+  <text x="609" y="113" text-anchor="middle" class="label" fill="#0F766E">方式 3：FiLM 仿射调制</text>
+  <rect x="524" y="144" width="170" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="609" y="168" text-anchor="middle" class="small" font-weight="700" fill="#1D4ED8">特征向量 h（状态/动作）</text>
+  <line x1="609" y1="184" x2="609" y2="208" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="514" y="212" width="190" height="48" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="609" y="232" text-anchor="middle" class="small" font-weight="700" fill="#0F766E">h' = γ(F) ⊙ h + β(F)</text>
+  <text x="609" y="250" text-anchor="middle" class="tiny" fill="#115E59">力信号直接缩放与平移特征</text>
+  <line x1="609" y1="260" x2="609" y2="278" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="524" y="282" width="170" height="36" rx="6" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="609" y="305" text-anchor="middle" class="small" fill="#6D28D9">动作专家 → 动作</text>
+  <rect x="510" y="332" width="198" height="110" rx="6" fill="#F0FDFA"/>
+  <text x="520" y="352" class="tiny" font-weight="700" fill="#0F766E">特点与代表工作：</text>
+  <text x="520" y="370" class="tiny" fill="#134E4A">• 乘法门控，防止力被视觉稀释</text>
+  <text x="520" y="388" class="tiny" fill="#134E4A">• 实证具单调物理因果制动能力</text>
+  <text x="520" y="406" class="tiny" fill="#134E4A">• 参数极少，可后装到已有 VLA</text>
+  <text x="520" y="426" class="tiny" fill="#64748B">代表：FiLM-VLA (2026)</text>
+
+  <!-- Card 4: Post-VLM MoE -->
+  <rect x="734" y="88" width="222" height="368" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="734" y="88" width="222" height="40" rx="10" fill="#F5F3FF"/>
+  <text x="845" y="113" text-anchor="middle" class="label" fill="#6D28D9">方式 4：VLM 后稀疏 MoE</text>
+  <rect x="760" y="144" width="170" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="845" y="168" text-anchor="middle" class="small" font-weight="700" fill="#1D4ED8">VLM 上下文 + 力 Token</text>
+  <line x1="845" y1="184" x2="845" y2="208" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="750" y="212" width="190" height="48" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+  <text x="845" y="232" text-anchor="middle" class="small" font-weight="700" fill="#5B21B6">路由器 → 专家 1 / 专家 2 ...</text>
+  <text x="845" y="250" text-anchor="middle" class="tiny" fill="#5B21B6">按接触阶段/受力动态选专家</text>
+  <line x1="845" y1="260" x2="845" y2="278" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="760" y="282" width="170" height="36" rx="6" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="845" y="305" text-anchor="middle" class="small" fill="#6D28D9">动作专家 → 位姿/力位混合</text>
+  <rect x="746" y="332" width="198" height="110" rx="6" fill="#F5F3FF"/>
+  <text x="756" y="352" class="tiny" font-weight="700" fill="#5B21B6">特点与代表工作：</text>
+  <text x="756" y="370" class="tiny" fill="#4C1D95">• 自由移动与接触受载分工明确</text>
+  <text x="756" y="388" class="tiny" fill="#4C1D95">• 必须在 VLM 之后（放在 VLM 前</text>
+  <text x="756" y="404" class="tiny" fill="#4C1D95">  ForceVLA 实测成功率跌至 0%）</text>
+  <text x="754" y="426" class="tiny" fill="#64748B">代表：ForceVLA (25) / ForceVLA2</text>
+
+  <text x="32" y="490" class="caption">图注：四种力信号接入 VLA 架构的位置与机制对比。2025–2026 多篇受控实验一致表明：应避免粗暴拼入冻结 VLM 前缀，宜在 VLM 后注入动作专家或采用 FiLM/MoE 机制。</text>
+
+</svg>

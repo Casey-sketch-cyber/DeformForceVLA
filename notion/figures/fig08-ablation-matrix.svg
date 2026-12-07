@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="580" viewBox="0 0 980 580">
+
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #1E293B; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 11.5px; fill: #334155; }
+      .tiny { font-size: 10.5px; fill: #64748B; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .caption { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="580" fill="#FAFBFC" rx="12"/>
+  <rect x="1" y="1" width="978" height="578" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+
+  <text x="32" y="38" class="title">图 8：实验对照升级 — 从 v0 的 D0 / D1 / D2 到顶会级六维因果消融矩阵</text>
+  <text x="32" y="60" class="subtitle">对照设计必须能逐一排除“参数量红利、单帧力已足够、历史长度捷径、视觉忽略力”等审稿人必问混淆因子</text>
+
+  <!-- Top Section: Original v0 -->
+  <rect x="28" y="80" width="924" height="156" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="46" y="106" class="label" fill="#B45309">原方案 v0 的三组对照（为什么不够说服 2026 顶会审稿人？）</text>
+
+  <rect x="46" y="120" width="215" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="153" y="142" text-anchor="middle" class="label">D0：视觉基线</text>
+  <text x="153" y="162" text-anchor="middle" class="tiny">输入：RGB 图像 + 本体状态</text>
+  <text x="153" y="182" text-anchor="middle" class="tiny" fill="#64748B">问题：仅证明“有力比无力好”，</text>
+  <text x="153" y="198" text-anchor="middle" class="tiny" fill="#64748B">在 2026 年已是常识</text>
+
+  <rect x="278" y="120" width="245" height="98" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="400" y="142" text-anchor="middle" class="label">D1：视觉 + 接触力历史</text>
+  <text x="400" y="162" text-anchor="middle" class="tiny">输入：RGB + 本体 + F_{t-k:t}</text>
+  <text x="400" y="182" text-anchor="middle" class="tiny" fill="#DC2626">隐患：没对比“单帧力 F_t”，定刚度</text>
+  <text x="400" y="198" text-anchor="middle" class="tiny" fill="#DC2626">梁下无法证明“历史”有必要！</text>
+
+  <rect x="540" y="120" width="394" height="98" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="737" y="142" text-anchor="middle" class="label" fill="#B91C1C">D2：等维度安慰剂（常数训练均值 F̄）</text>
+  <text x="737" y="162" text-anchor="middle" class="tiny">输入：RGB + 本体 + 固定常数均值 F̄</text>
+  <text x="737" y="182" text-anchor="middle" class="tiny" fill="#991B1B">缺陷：① 方差为 0，线性层一个偏置项就能抵消，等价于 D0；</text>
+  <text x="737" y="198" text-anchor="middle" class="tiny" fill="#991B1B">② 排不掉“单帧力即可”与 FM-VLA 揭露的“历史长度捷径”</text>
+
+  <!-- Down arrow -->
+  <line x1="175" y1="236" x2="175" y2="264" stroke="#0D9488" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <text x="195" y="256" class="small" font-weight="700" fill="#0F766E">升级为六维因果消融矩阵（参考 TA-VLA / FM-VLA / TacInno / FiLM-VLA / MetricBridge）</text>
+
+  <!-- Bottom Section: Upgraded 6-group matrix -->
+  <rect x="28" y="270" width="924" height="260" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" filter="url(#shadow)"/>
+
+  <!-- Table header -->
+  <rect x="44" y="286" width="892" height="32" rx="5" fill="#F0FDFA"/>
+  <text x="125" y="307" text-anchor="middle" class="small" font-weight="700" fill="#0F766E">实验组别</text>
+  <text x="335" y="307" text-anchor="middle" class="small" font-weight="700" fill="#0F766E">具体输入 / 干预设置</text>
+  <text x="695" y="307" text-anchor="middle" class="small" font-weight="700" fill="#0F766E">回答审稿人的哪个核心因果问题（排除什么混淆）</text>
+
+  <!-- Row 1 -->
+  <rect x="44" y="324" width="162" height="28" rx="4" fill="#F1F5F9"/><text x="125" y="343" text-anchor="middle" class="tiny" font-weight="700">① D0（纯视觉）</text>
+  <text x="220" y="343" class="tiny">RGB + 本体（分别测冻结/解冻视觉）</text>
+  <text x="466" y="343" class="tiny">解冻视觉后纯视觉够不够？（呼应 Small VLA PayOff）</text>
+
+  <!-- Row 2 -->
+  <rect x="44" y="357" width="162" height="28" rx="4" fill="#EFF6FF"/><text x="125" y="376" text-anchor="middle" class="tiny" font-weight="700" fill="#1D4ED8">② D1-single（单帧力）</text>
+  <text x="220" y="376" class="tiny">RGB + 本体 + 当前单帧 6D 力 F_t</text>
+  <text x="466" y="376" class="tiny">隔离“有力 vs 无力”与“历史 vs 单帧”：证明单帧力在未知刚度下不够</text>
+
+  <!-- Row 3 -->
+  <rect x="44" y="390" width="162" height="28" rx="4" fill="#CCFBF1"/><text x="125" y="409" text-anchor="middle" class="tiny" font-weight="700" fill="#0F766E">③ D1-hist（完整力历史）</text>
+  <text x="220" y="409" class="tiny">RGB + 本体 + 真实时序 F_{t-k:t}</text>
+  <text x="466" y="409" class="tiny">核心实验组：检验力–位移演化历史是否带来刚度/形变可辨识增益</text>
+
+  <!-- Row 4 -->
+  <rect x="44" y="423" width="162" height="28" rx="4" fill="#FEF3C7"/><text x="125" y="442" text-anchor="middle" class="tiny" font-weight="700" fill="#B45309">④ D2-shuffle（时序打乱）</text>
+  <text x="220" y="442" class="tiny">保留同批力幅值，随机打乱时间顺序</text>
+  <text x="466" y="442" class="tiny">精准证明增益来自“加载斜率/时序演变”，而非单纯多喂了幅值统计</text>
+
+  <!-- Row 5 -->
+  <rect x="44" y="456" width="162" height="28" rx="4" fill="#FEE2E2"/><text x="125" y="475" text-anchor="middle" class="tiny" font-weight="700" fill="#B91C1C">⑤ D2-noise / force-off</text>
+  <text x="220" y="475" class="tiny">同分布噪声注入 + 推理期关断/反事实探针</text>
+  <text x="466" y="475" class="tiny">排除参数量红利与“历史长度捷径”，证明策略推理时真在用（TacInno/FiLM）</text>
+
+  <!-- Row 6 -->
+  <rect x="44" y="489" width="162" height="28" rx="4" fill="#EDE9FE"/><text x="125" y="508" text-anchor="middle" class="tiny" font-weight="700" fill="#6D28D9">⑥ z_t 消融 &amp; 真值替换</text>
+  <text x="220" y="508" class="tiny">去掉 z_t 监督 vs 推理期替换为 FEM 真值</text>
+  <text x="466" y="508" class="tiny">证明显式形变表征 z_t 不是装饰头，并做逐分量失败归因（MetricBridge）</text>
+
+  <text x="32" y="558" class="caption">图注：将原始 D0/D1/D2 对照升级为六维因果消融矩阵后，可系统回答 2026 年顶会审稿人对力历史必要性、模态利用真伪和显式表征因果效力的全部追问。</text>
+
+</svg>

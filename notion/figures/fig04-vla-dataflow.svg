@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="490" viewBox="0 0 980 490">
+
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #1E293B; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .label { font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .small { font-size: 11.5px; fill: #334155; }
+      .tiny { font-size: 10.5px; fill: #64748B; }
+      .badge { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .caption { font-size: 11.5px; fill: #475569; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="490" fill="#FAFBFC" rx="12"/>
+  <rect x="1" y="1" width="978" height="488" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+
+  <text x="32" y="40" class="title">图 4：VLA（视觉–语言–动作模型）的端到端数据流（以 SmolVLA-450M 架构为例）</text>
+  <text x="32" y="62" class="subtitle">从多模态传感器输入到连续动作块输出；虚线部分展示 DeformForceVLA 探讨的“力历史 + 显式形变”接入路径（示意）</text>
+
+  <!-- Column 1: Inputs -->
+  <rect x="28" y="90" width="190" height="66" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="123" y="114" text-anchor="middle" class="label" fill="#1D4ED8">多视角 RGB 图像</text>
+  <text x="123" y="132" text-anchor="middle" class="tiny">全局 + 腕部相机</text>
+  <text x="123" y="147" text-anchor="middle" class="tiny">每帧压至 64 视觉 token</text>
+
+  <rect x="28" y="170" width="190" height="58" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="123" y="194" text-anchor="middle" class="label" fill="#6D28D9">自然语言指令</text>
+  <text x="123" y="213" text-anchor="middle" class="tiny">“把 1 mm 铝板轻柔插入卡槽”</text>
+
+  <rect x="28" y="242" width="190" height="58" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="123" y="266" text-anchor="middle" class="label" fill="#334155">机器人本体状态 x_t</text>
+  <text x="123" y="285" text-anchor="middle" class="tiny">关节角/末端位姿（单步 32 维）</text>
+
+  <!-- Extra force + deform path (dashed) -->
+  <rect x="28" y="324" width="190" height="82" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="123" y="348" text-anchor="middle" class="label" fill="#B45309">+ 接触力历史 F_{t-k:t}</text>
+  <text x="123" y="366" text-anchor="middle" class="tiny" fill="#92400E">（DeformForceVLA 新增）</text>
+  <text x="123" y="384" text-anchor="middle" class="tiny" fill="#92400E">含力-位移斜率与接触演变</text>
+
+  <!-- Column 2: Tokenizers / Encoders -->
+  <rect x="260" y="96" width="128" height="54" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="324" y="119" text-anchor="middle" class="small" font-weight="700" fill="#1D4ED8">视觉编码器</text>
+  <text x="324" y="136" text-anchor="middle" class="tiny">SigLIP + Pixel Shuffle</text>
+
+  <rect x="260" y="174" width="128" height="48" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="324" y="196" text-anchor="middle" class="small" font-weight="700" fill="#6D28D9">文本分词器</text>
+  <text x="324" y="212" text-anchor="middle" class="tiny">Text Tokens</text>
+
+  <rect x="260" y="247" width="128" height="48" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+  <text x="324" y="269" text-anchor="middle" class="small" font-weight="700" fill="#334155">状态线性映射</text>
+  <text x="324" y="285" text-anchor="middle" class="tiny">1 个前缀 Token</text>
+
+  <rect x="260" y="330" width="195" height="70" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="357" y="354" text-anchor="middle" class="small" font-weight="700" fill="#0F766E">力历史编码 + 显式形变表征 z_t</text>
+  <text x="357" y="372" text-anchor="middle" class="tiny">压成紧凑物理 Token（绕开冻结 VLM）</text>
+  <text x="357" y="388" text-anchor="middle" class="tiny">训练期可用仿真 FEM 真值监督</text>
+
+  <!-- Arrows Col1 -> Col2 -->
+  <line x1="218" y1="123" x2="256" y2="123" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="218" y1="199" x2="256" y2="199" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <line x1="218" y1="271" x2="256" y2="271" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <line x1="218" y1="365" x2="256" y2="365" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Column 3: VLM Backbone -->
+  <rect x="430" y="96" width="166" height="200" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" filter="url(#shadow)"/>
+  <text x="513" y="132" text-anchor="middle" class="label" fill="#1E3A8A">VLM 主干前缀</text>
+  <text x="513" y="152" text-anchor="middle" class="tiny">SmolVLM2 前 16 层</text>
+  <text x="513" y="170" text-anchor="middle" class="tiny">（~350M 参数）</text>
+  <rect x="448" y="186" width="130" height="40" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="513" y="204" text-anchor="middle" class="tiny" font-weight="700" fill="#1D4ED8">视觉 + 语言 + 状态</text>
+  <text x="513" y="220" text-anchor="middle" class="tiny">统一 Token 序列自注意力</text>
+  <rect x="448" y="236" width="130" height="44" rx="6" fill="#DBEAFE"/>
+  <text x="513" y="255" text-anchor="middle" class="tiny" font-weight="700" fill="#1E40AF">键值缓存 (KV Cache)</text>
+  <text x="513" y="271" text-anchor="middle" class="tiny">语义与场景上下文</text>
+
+  <!-- Arrows Col2 -> Col3 -->
+  <line x1="388" y1="123" x2="426" y2="140" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="388" y1="198" x2="426" y2="198" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="388" y1="271" x2="426" y2="255" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Column 4: Action Expert (Flow Matching) -->
+  <rect x="636" y="128" width="170" height="236" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" filter="url(#shadow)"/>
+  <text x="721" y="158" text-anchor="middle" class="label" fill="#5B21B6">动作专家 Action Expert</text>
+  <text x="721" y="176" text-anchor="middle" class="tiny">（~100M，0.75× 宽）</text>
+  <rect x="646" y="190" width="150" height="46" rx="6" fill="#FFFFFF" stroke="#C4B5FD"/>
+  <text x="721" y="210" text-anchor="middle" class="tiny" font-weight="700" fill="#6D28D9">交错 Cross / Self-Attn</text>
+  <text x="721" y="226" text-anchor="middle" class="tiny">读取 VLM 上下文与物理特征</text>
+  <rect x="652" y="248" width="138" height="52" rx="6" fill="#EDE9FE" stroke="#8B5CF6"/>
+  <text x="721" y="269" text-anchor="middle" class="tiny" font-weight="700" fill="#5B21B6">Flow Matching 去噪</text>
+  <text x="721" y="287" text-anchor="middle" class="tiny">随机噪声 → 10 步欧拉积分</text>
+  <text x="721" y="324" text-anchor="middle" class="tiny" fill="#0F766E" font-weight="700">↑ 物理 Token / FiLM</text>
+  <text x="721" y="340" text-anchor="middle" class="tiny" fill="#0F766E">在 VLM 之后注入此处</text>
+
+  <!-- Arrow VLM -> Action Expert -->
+  <line x1="596" y1="208" x2="632" y2="208" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <!-- Arrow z_t -> Action Expert -->
+  <path d="M 455 365 L 615 365 L 615 322 L 632 322" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrow-teal)"/>
+
+  <!-- Column 5: Action Chunk Output -->
+  <rect x="838" y="150" width="118" height="190" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" filter="url(#shadow)"/>
+  <text x="897" y="180" text-anchor="middle" class="label" fill="#991B1B">动作块输出</text>
+  <text x="897" y="198" text-anchor="middle" class="tiny">Action Chunk</text>
+  <text x="897" y="216" text-anchor="middle" class="tiny">未来 H=50 步</text>
+  <rect x="850" y="232" width="94" height="24" rx="4" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="897" y="248" text-anchor="middle" class="tiny">a_t（当前步）</text>
+  <rect x="850" y="262" width="94" height="24" rx="4" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="897" y="278" text-anchor="middle" class="tiny">a_{t+1}</text>
+  <rect x="850" y="292" width="94" height="24" rx="4" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="897" y="308" text-anchor="middle" class="tiny">... a_{t+H-1}</text>
+
+  <line x1="806" y1="245" x2="834" y2="245" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+  <!-- Footer note -->
+  <text x="32" y="456" class="caption">图注：SmolVLA-450M 将视觉、语言与单步状态统一编码进 16 层 VLM 前缀，再由 Flow Matching 动作专家一次性生成未来 H=50 步连续动作块（依据源码核对，见脉络一）。</text>
+
+</svg>
