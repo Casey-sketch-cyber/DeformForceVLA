@@ -41,7 +41,7 @@
 
 1. **已经不存在空白（2026 年彻底红海）的伪命题**：
    - “把接触力/触觉历史加进 VLA（包括 SmolVLA）能提升接触丰富操作”——2025.07–2026.12 已有超 95 篇相关预印本与多篇顶会（`ForceVLA`、`ForceVLA2`、`TA-VLA`、`CompVLA`、`FM-VLA`、`CC-VLA`、`GuidedVTLA`、`RT2C`、`CoRA-VTLA`、`VT-Bridge`、`ForceRFT`、`MIM-VLA`）。
-   - “纯视觉模型看不出接触力大小，需要加力传感器”——已被 `Can Visual World Models See Force?`（2026）对 13 个视觉/世界/VLA 模型的线性探针实验盖棺定论（`Can Visual World Models See Force?`）。
+   - “纯视觉模型看不出接触力大小，需要加力传感器”——已有 `Can Visual World Models See Force?`（2026，Sec. 1 对 13 个图像/视频/世界模型与机器人策略做线性探针）给出强实证，表明纯视觉表征大多难以线性还原接触力幅值（`Can Visual World Models See Force?`）。
 2. **真实存在、有跨学科文献断层支撑的真空白**：
    - **断层一（制造科学 vs 机器人学习）**：航空与先进制造顶刊近三十年积累了大量弱刚性薄壁/壁板/舱门装配变形与残余应力研究（`Liu & Hu MIC Sheet Metal`、`Manohar et al. PIXI-DUST Shim Gaps`、`Wen et al. Composite Fuselage Virtual Assembly`、`Guo et al. Aeronautical Thin-Walled Assembly`、`Zhang et al. C2AE-Tri Deformation Surrogate`、`Sun et al. CGAN Gap Surrogate`），清晰证明工业弱刚性装配的核心痛点在于**“既要消除装配间隙，又要防止结构过变形与隐蔽残余内应力”**；但该社区几乎全部停留在离线 FEM/代理模型 + 激光扫描 + 柔性工装/经典加工柔顺控制，**完全没有面向非结构化接触装配的 VLA / 模仿学习策略**（`Liu et al. Flexible Fixture Optimization`、`Li et al. Thin-Walled Compliance Grinding`）。
    - **断层二（视触觉形变感知 vs 高频 VLA 控制）**：机器人感知界做出了 `VIRDO` → `VIRDO++` → `NDCF` → `ViTaSCOPE`、`SOFA Soft Tissue GNN` 与 `Physics-Informed Tactile DLO Shape`，但前向引文追踪显示**至今无人把视力融合的弹性形变表征接入 VLA 或扩散策略完成弱刚性装配闭环**（`VIRDO++`、`NDCF`、`ViTaSCOPE`）。
@@ -66,8 +66,8 @@
 - **如何补救**：将动作空间升级为“目标位姿 + 方向柔顺刚度/期望接触力（变阻抗或混合力位）”（参照 `ForceVLA2`、`CompVLA`、`ACP`、`Compliance for Free`），或加挂无源稳定性安全盾/多速率导纳协调机制（`PaCo-VLA`、`LeCo`）（判断）。
 
 ### 弱点 4：接触力历史对形变的物理可辨识性未经充分论证（定刚度悬臂梁会令“力历史”退化为“单帧力”）—— **【致命】**
-- **审稿人炮火**：这是力学背景审稿人一眼就会击穿的漏洞！在 `docs/IDEA.md` 第 4.3 节给出的验证公式 $\delta_{tip} = FL^3/(3EI)$ 中，如果材料模量 $E$、截面惯性矩 $I$、长度 $L$ 与加载点位置都固定，且处于准静态无滞回状态，那么**单帧瞬时力 $F_t$ 与形变 $\delta$ 是一一映射的**！根本不需要“力历史 $F_{t-k:t}$”，甚至连视觉都不需要就能靠公式精确算出形变！反之，如果引入未知摩擦、多点未知接触位置或高阶模态，单纯腕部 6D F/T 能否满足类似 `Flexibility-Aware Manipulation` 中的满秩可观条件（`Flexibility-Aware Manipulation`），也存在理论边界——例如在未接触自由态重力下垂阶段腕力仅反映静重，在双点同时接触超静定工况下存在内力自平衡零空间（判断）。
-- **如何补救**：必须在问题设定中显式引入**让单帧力 $F_t$ 不可辨识、而力-位移历史 $(F_{t-k:t}, x_{t-k:t})$ 物理可辨识的真实工业工况**——（1）**外观相同但弯曲刚度 $EI$ 未知且跨数倍变化的构件**（必须靠加载初期的力-位移斜率历史 $\Delta F/\Delta x$ 在线辨识刚度，参见 `FORM`）；（2）**未知/滑动接触点与接触模态切换**（单帧静态力在“近端小刚度”与“远端大刚度”间存在歧义，参见 `VIRDO` vs `VIRDO++`）；（3）**存在摩擦滞回或动态振动模态**。同时把**单帧力 $F_t$** 设为必比消融项，用实验和灵敏度分析划出可辨识与不可辨识边界（`FORM`、`VIRDO++`、`Flexibility-Aware Manipulation`）（判断）。
+- **审稿人炮火**：这是力学背景审稿人一眼就会击穿的漏洞！在 `docs/IDEA.md` 第 4.3 节给出的验证公式 $\delta_{tip} = FL^3/(3EI)$ 中，如果材料模量 $E$、截面惯性矩 $I$、长度 $L$ 与加载点位置都固定，且处于准静态无滞回状态，那么**单帧瞬时力 $F_t$ 与形变 $\delta$ 是一一映射的**！根本不需要“力历史 $F_{t-k:t}$”，甚至连视觉都不需要就能靠公式精确算出形变！反之，如果引入未知摩擦、多点未知接触位置或高阶模态，单纯腕部 6D F/T 能否满足模态可观的满秩条件也存在理论边界——例如在未接触自由态重力下垂阶段腕力仅反映静重，在双点同时接触超静定工况下存在内力自平衡零空间（作为理论旁证，`Flexibility-Aware Manipulation` 在**机械臂自身柔性连杆**上已展示高阶模态估计需要满足满秩传感可观条件，不过该工作用分布式 IMU 测连杆自身倾角而非腕部六维力测工件，仅作旁证参考）（判断）。
+- **如何补救**：必须在问题设定中显式引入**让单帧力 $F_t$ 不可辨识、而力-位移历史 $(F_{t-k:t}, x_{t-k:t})$ 物理可辨识的真实工业工况**——（1）**外观相同但弯曲刚度 $EI$ 未知且跨数倍变化的构件**（必须靠加载初期的力-位移斜率历史 $\Delta F/\Delta x$ 在线辨识刚度，参见 `FORM`）；（2）**未知/滑动接触点与接触模态切换**（单帧静态力在“近端小刚度”与“远端大刚度”间存在歧义，参见 `VIRDO` vs `VIRDO++`）；（3）**存在摩擦滞回或动态振动模态**。同时把**单帧力 $F_t$** 设为必比消融项，用实验和灵敏度分析划出可辨识与不可辨识边界（`FORM`、`VIRDO++`；模态截断理论旁证见 `Flexibility-Aware Manipulation`）（判断）。
 
 ### 弱点 5：“显式形变表征 $z_t$”是否只是一个无因果效力的辅助损失？—— **【重要 → 若处理不好升级为致命】**
 - **审稿人炮火**：2026 年已有两篇重磅反面证据：`FORTH` 明确证明在冻结 VLA 主干上加代理辅助损失会出现**代理损失下降但真机物理控制毫无改善**的断裂（`FORTH`）；`TacInno` 用 `tactile-off` 测试揭露，凡是能由视觉和动作直接推算的中间接触特征，策略都会静默忽略它（`TacInno`）；`DreamVLA` 也发现多项辅助表征直接共享注意会互相打架掉点（`DreamVLA`）。如果 $z_t$ 只是训完就扔的 MSE 辅助头，审稿人会问：“跟直接拿力历史端到端训 `TA-VLA`/`FM-VLA` 相比，凭什么要花大代价造 FEM 形变真值？”（`TA-VLA`、`FM-VLA`、`FORTH`、`TacInno`）。
