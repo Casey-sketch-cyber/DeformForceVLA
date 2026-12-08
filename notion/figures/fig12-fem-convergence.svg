@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" width="1040" height="440" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif">
+  <rect width="1040" height="440" fill="#ffffff" rx="10"/>
+  <text x="520" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e293b">图 12（第 6 章）：2 单元 Hermite 梁组装示意与均布载荷网格加密 O(h⁴) 收敛</text>
+  <text x="520" y="55" text-anchor="middle" font-size="12.5" fill="#64748b">数据来源：ch06-fem-minimal.ipynb（1 mm 铝板，2 单元对端部集中力精确零误差；对均布载荷呈 4 阶收敛）</text>
+  <rect x="40" y="90" width="465" height="295" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="6"/>
+  <text x="272" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">（左）2 单元 3 节点 6 自由度组装结构</text>
+  <rect x="70" y="155" width="16" height="90" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+  <line x1="70" y1="163" x2="58" y2="171" stroke="#475569" stroke-width="1.3"/>
+  <line x1="70" y1="175" x2="58" y2="183" stroke="#475569" stroke-width="1.3"/>
+  <line x1="70" y1="187" x2="58" y2="195" stroke="#475569" stroke-width="1.3"/>
+  <line x1="70" y1="199" x2="58" y2="207" stroke="#475569" stroke-width="1.3"/>
+  <line x1="70" y1="211" x2="58" y2="219" stroke="#475569" stroke-width="1.3"/>
+  <line x1="70" y1="223" x2="58" y2="231" stroke="#475569" stroke-width="1.3"/>
+  <line x1="70" y1="235" x2="58" y2="243" stroke="#475569" stroke-width="1.3"/>
+  <rect x="86" y="191" width="180" height="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2" rx="2"/>
+  <rect x="266" y="191" width="180" height="18" fill="#ffedd5" stroke="#ea580c" stroke-width="2" rx="2"/>
+  <text x="176" y="204" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">单元 1 (Lₑ = 100 mm)</text>
+  <text x="356" y="204" text-anchor="middle" font-size="12" font-weight="bold" fill="#c2410c">单元 2 (Lₑ = 100 mm)</text>
+  <circle cx="86" cy="200" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <text x="94" y="176" text-anchor="start" font-size="11.5" font-weight="bold" fill="#dc2626">节点 1 (固支)</text>
+  <text x="94" y="232" text-anchor="start" font-size="11" fill="#334155">w₁=0, θ₁=0</text>
+  <circle cx="266" cy="200" r="6.5" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+  <text x="266" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#7c3aed">节点 2 (共享)</text>
+  <text x="266" y="232" text-anchor="middle" font-size="11" fill="#334155">w₂, θ₂ (刚度叠加)</text>
+  <circle cx="446" cy="200" r="6.5" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
+  <text x="446" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f766e">节点 3 (自由端)</text>
+  <text x="446" y="232" text-anchor="middle" font-size="11" fill="#334155">w₃, θ₃</text>
+  <line x1="446" y1="130" x2="446" y2="186" stroke="#dc2626" stroke-width="2.6"/>
+  <polygon points="446,191 440,179 452,179" fill="#dc2626"/>
+  <text x="446" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">F = 1.0 N</text>
+  <rect x="60" y="256" width="425" height="114" fill="#ffffff" stroke="#cbd5e1" rx="5"/>
+  <text x="74" y="278" font-size="12" font-weight="bold" fill="#1e293b">关键计算结论（见 ch06-fem-minimal.ipynb）：</text>
+  <text x="74" y="300" font-size="11.5" fill="#334155">• 全局矩阵 6×6 → 划掉固支前 2 行/列 → 求解 4×4 方程组 K_free · u = f</text>
+  <text x="74" y="321" font-size="11.5" fill="#0f766e">• 集中力算例：w₂ = 2.8571 mm, w₃ = 9.1429 mm（与第 4 章解析解误差 = 0）</text>
+  <text x="74" y="342" font-size="11.5" fill="#334155">• 原因：三次 Hermite 形函数空间恰好包含集中力的三次精确挠度曲线</text>
+  <text x="74" y="361" font-size="11.5" fill="#7c3aed">• 去掉固支约束时矩阵有 2 个零特征值（刚体平移+转动），不可逆</text>
+  <rect x="585" y="95" width="410" height="270" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="4"/>
+  <text x="790.0" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">（右）均布载荷 q = 5 N/m 下双对数收敛曲线</text>
+  <line x1="585" y1="337.1" x2="995" y2="337.1" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="577" y="341.1" text-anchor="end" font-size="11" fill="#475569">10^-6</text>
+  <line x1="585" y1="290.5" x2="995" y2="290.5" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="577" y="294.5" text-anchor="end" font-size="11" fill="#475569">10^-5</text>
+  <line x1="585" y1="244.0" x2="995" y2="244.0" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="577" y="248.0" text-anchor="end" font-size="11" fill="#475569">10^-4</text>
+  <line x1="585" y1="197.4" x2="995" y2="197.4" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="577" y="201.4" text-anchor="end" font-size="11" fill="#475569">10^-3</text>
+  <line x1="585" y1="150.9" x2="995" y2="150.9" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="577" y="154.9" text-anchor="end" font-size="11" fill="#475569">10^-2</text>
+  <line x1="585" y1="104.3" x2="995" y2="104.3" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="577" y="108.3" text-anchor="end" font-size="11" fill="#475569">10^-1</text>
+  <line x1="613.3" y1="95" x2="613.3" y2="365" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="613.3" y="383" text-anchor="middle" font-size="11.5" fill="#475569">N=1</text>
+  <line x1="698.4" y1="95" x2="698.4" y2="365" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="698.4" y="383" text-anchor="middle" font-size="11.5" fill="#475569">N=2</text>
+  <line x1="783.5" y1="95" x2="783.5" y2="365" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="783.5" y="383" text-anchor="middle" font-size="11.5" fill="#475569">N=4</text>
+  <line x1="868.6" y1="95" x2="868.6" y2="365" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="868.6" y="383" text-anchor="middle" font-size="11.5" fill="#475569">N=8</text>
+  <line x1="953.8" y1="95" x2="953.8" y2="365" stroke="#e2e8f0" stroke-width="0.8"/>
+  <text x="953.8" y="383" text-anchor="middle" font-size="11.5" fill="#475569">N=16</text>
+  <text x="790.0" y="403" text-anchor="middle" font-size="12.5" fill="#334155">有限元单元数 N（对数刻度）</text>
+  <text x="530" y="230.0" text-anchor="middle" font-size="12.5" fill="#334155" transform="rotate(-90,530,230.0)">全曲线 L² 误差 (mm, 对数)</text>
+  <polyline fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4" points="613.28,103.92 953.72,328.12"/>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="613.28,120.22 698.39,176.27 783.51,232.32 868.63,288.38 953.75,344.43"/>
+  <circle cx="613.3" cy="120.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="623.3" y="112.2" font-size="10.5" fill="#1e3a8a">4.6e-02</text>
+  <circle cx="698.4" cy="176.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="642.4" y="194.3" font-size="10.5" fill="#1e3a8a">2.8e-03</text>
+  <circle cx="783.5" cy="232.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="793.5" y="224.3" font-size="10.5" fill="#1e3a8a">1.8e-04</text>
+  <circle cx="868.6" cy="288.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="878.6" y="280.4" font-size="10.5" fill="#1e3a8a">1.1e-05</text>
+  <circle cx="953.8" cy="344.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="885.8" y="348.4" font-size="10.5" fill="#1e3a8a">6.9e-07</text>
+  <rect x="697" y="109" width="288" height="54" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1" rx="4"/>
+  <line x1="707" y1="127" x2="735" y2="127" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="742" y="131" font-size="11.2" fill="#1e293b">实测 FEM 误差（斜率 = -4.00）</text>
+  <line x1="707" y1="148" x2="735" y2="148" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="742" y="152" font-size="11.2" fill="#475569">理论 O(h⁴) 参考斜率（单元翻倍误差降16×）</text>
+</svg>

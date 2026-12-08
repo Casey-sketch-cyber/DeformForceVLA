@@ -48,7 +48,7 @@
   <!-- Subtle quadrant/band shading -->
   <!-- Red sea zone: Rigid + Single/Hist Force VLA -->
   <rect x="130" y="196" width="280" height="190" rx="10" fill="#FEE2E2" fill-opacity="0.55" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <text x="144" y="216" class="small" font-weight="700" fill="#B91C1C">🔥 2025–2026 红海竞争区（95+ 篇）</text>
+  <text x="144" y="216" class="small" font-weight="700" fill="#B91C1C">🔥 2025–2026 红海区（检索 95+ 篇）</text>
   <text x="144" y="232" class="tiny" fill="#991B1B">刚体接触 + 单帧力/力历史 VLA</text>
 
   <!-- Real Gap zone: Top right -->
