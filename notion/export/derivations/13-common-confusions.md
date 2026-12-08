@@ -56,7 +56,7 @@
 ### 三、模仿学习、Flow Matching、VLA 与实验统计篇（第 12–18 问）
 
 #### 12. Flow Matching 的“时间 $\tau$”和机器人的“时间 $t$”是一回事吗？
-**完全不是一回事！** 这是初学者最容易混淆的两个“时间”（见 [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) 5.1 节与 [π0](../18-literature-database.md)（2024）[原文](https://arxiv.org/abs/2410.24164) Sec. III）：
+**完全不是一回事！** 这是初学者最容易混淆的两个“时间”（见 [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) 5.1 节与 [π0](../18-literature-database.md)（2024）[原文](https://arxiv.org/abs/2410.24164) Sec. IV）：
 - **机器人时间 $t$（物理世界秒表）**：每 20 ms（50 Hz）往前走一拍，对应相机拍到的新画面、手腕测到的新接触力以及机械臂实际动了一步；
 - **Flow Matching 时间 $\tau \in [0, 1]$（神经网络内部虚拟去噪进度条）**：在物理世界**定格在同一个瞬间 $t$** 时，模型在 GPU 里耗时几十毫秒，把虚拟时间 $\tau$ 从 $0$（纯高斯随机噪声）按 10 步欧拉积分推到 $1$（干净动作块），全部走完之后才把生成的未来 $H$ 步动作发给机械臂！
 

@@ -37,17 +37,17 @@
   <rect x="585" y="95" width="410" height="270" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="4"/>
   <text x="790.0" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">（右）均布载荷 q = 5 N/m 下双对数收敛曲线</text>
   <line x1="585" y1="337.1" x2="995" y2="337.1" stroke="#e2e8f0" stroke-width="0.8"/>
-  <text x="577" y="341.1" text-anchor="end" font-size="11" fill="#475569">10^-6</text>
+  <text x="577" y="341.1" text-anchor="end" font-size="11.5" fill="#475569">10<tspan dy="-4.5" font-size="8.5">−6</tspan></text>
   <line x1="585" y1="290.5" x2="995" y2="290.5" stroke="#e2e8f0" stroke-width="0.8"/>
-  <text x="577" y="294.5" text-anchor="end" font-size="11" fill="#475569">10^-5</text>
+  <text x="577" y="294.5" text-anchor="end" font-size="11.5" fill="#475569">10<tspan dy="-4.5" font-size="8.5">−5</tspan></text>
   <line x1="585" y1="244.0" x2="995" y2="244.0" stroke="#e2e8f0" stroke-width="0.8"/>
-  <text x="577" y="248.0" text-anchor="end" font-size="11" fill="#475569">10^-4</text>
+  <text x="577" y="248.0" text-anchor="end" font-size="11.5" fill="#475569">10<tspan dy="-4.5" font-size="8.5">−4</tspan></text>
   <line x1="585" y1="197.4" x2="995" y2="197.4" stroke="#e2e8f0" stroke-width="0.8"/>
-  <text x="577" y="201.4" text-anchor="end" font-size="11" fill="#475569">10^-3</text>
+  <text x="577" y="201.4" text-anchor="end" font-size="11.5" fill="#475569">10<tspan dy="-4.5" font-size="8.5">−3</tspan></text>
   <line x1="585" y1="150.9" x2="995" y2="150.9" stroke="#e2e8f0" stroke-width="0.8"/>
-  <text x="577" y="154.9" text-anchor="end" font-size="11" fill="#475569">10^-2</text>
+  <text x="577" y="154.9" text-anchor="end" font-size="11.5" fill="#475569">10<tspan dy="-4.5" font-size="8.5">−2</tspan></text>
   <line x1="585" y1="104.3" x2="995" y2="104.3" stroke="#e2e8f0" stroke-width="0.8"/>
-  <text x="577" y="108.3" text-anchor="end" font-size="11" fill="#475569">10^-1</text>
+  <text x="577" y="108.3" text-anchor="end" font-size="11.5" fill="#475569">10<tspan dy="-4.5" font-size="8.5">−1</tspan></text>
   <line x1="613.3" y1="95" x2="613.3" y2="365" stroke="#e2e8f0" stroke-width="0.8"/>
   <text x="613.3" y="383" text-anchor="middle" font-size="11.5" fill="#475569">N=1</text>
   <line x1="698.4" y1="95" x2="698.4" y2="365" stroke="#e2e8f0" stroke-width="0.8"/>
