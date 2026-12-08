@@ -31,7 +31,7 @@
 
 ## 5. 推导
 
-> 来源声明：Flow Matching 理论框架依据 *Y. Lipman et al., Flow Matching for Generative Modeling (ICLR 2023)*；下列机器人动作块损失与欧拉积分公式**直接核对自三篇原论文 LaTeX 源码**：[π0](../18-literature-database.md)（2024）[原文](https://arxiv.org/abs/2410.24164)（arXiv:2410.24164，Sec. III）、[SmolVLA](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2506.01844) [代码](https://github.com/huggingface/lerobot)（arXiv:2506.01844，Sec. 3.1）与 [Diffusion Policy](../18-literature-database.md)（2023）[原文](https://arxiv.org/abs/2303.04137)（arXiv:2303.04137，Sec. 2.1–2.2 Eq. 1–3）。
+> 来源声明：Flow Matching 理论框架依据 *Y. Lipman et al., Flow Matching for Generative Modeling (ICLR 2023)*；下列机器人动作块损失与欧拉积分公式**直接核对自三篇原论文 LaTeX 源码**：[π0](../18-literature-database.md)（2024）[原文](https://arxiv.org/abs/2410.24164)（arXiv:2410.24164，Sec. IV）、[SmolVLA](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2506.01844) [代码](https://github.com/huggingface/lerobot)（arXiv:2506.01844，Sec. 3.1）与 [Diffusion Policy](../18-literature-database.md)（2023）[原文](https://arxiv.org/abs/2303.04137)（arXiv:2303.04137，Sec. 2.1–2.2 Eq. 1–3）。
 
 ### 5.1 Flow Matching 的直线插值路径与训练损失（核对自 $\pi_0$ 与 SmolVLA 原文）
 
@@ -41,14 +41,14 @@ $$
 \mathbf{A}_t^\tau = (1 - \tau)\,\boldsymbol{\varepsilon} + \tau\,\mathbf{A}_t, \qquad \tau \in [0, 1]
 $$
 
-1. **检查两端点**：当 $\tau = 0$ 时，$\mathbf{A}_t^0 = \boldsymbol{\varepsilon}$（纯高斯噪声）；当 $\tau = 1$ 时，$\mathbf{A}_t^1 = \mathbf{A}_t$（目标真实动作块）。给定 $\mathbf{A}_t$ 和 $\tau$ 时，$\mathbf{A}_t^\tau$ 的条件概率分布就是高斯分布 $q(\mathbf{A}_t^\tau \mid \mathbf{A}_t) = \mathcal{N}(\tau \mathbf{A}_t,\; (1-\tau)^2 I)$（注：此处 $q$ 沿用 $\pi_0$ 与 `SmolVLA` 原论文的概率分布记号，区别于四元数与模态坐标）。
+1. **检查两端点**：当 $\tau = 0$ 时，$\mathbf{A}_t^0 = \boldsymbol{\varepsilon}$（纯高斯噪声）；当 $\tau = 1$ 时，$\mathbf{A}_t^1 = \mathbf{A}_t$（目标真实动作块）。给定 $\mathbf{A}_t$ 和 $\tau$ 时，$\mathbf{A}_t^\tau$ 的条件概率分布就是高斯分布 $q(\mathbf{A}_t^\tau \mid \mathbf{A}_t) = \mathcal{N}(\tau \mathbf{A}_t,\; (1-\tau)^2 I)$（注：$\pi_0$ 原文 Sec. IV 写作 $\mathcal{N}(\tau \mathbf{A}_t,\; (1-\tau) I)$，严格按 $\mathbf{A}_t^\tau = \tau \mathbf{A}_t + (1-\tau)\boldsymbol{\varepsilon}$ 计算方差应为 $(1-\tau)^2 I$；此处分布符号 $q$ 沿用 $\pi_0$ 与 `SmolVLA` 原论文记号，区别于四元数与模态坐标）。
 2. **对虚拟时间 $\tau$ 求导，得到沿这条直线行走的真实瞬时速度**：
 
 $$
 \mathbf{u}(\mathbf{A}_t^\tau \mid \mathbf{A}_t) = \frac{d\,\mathbf{A}_t^\tau}{d\tau} = \mathbf{A}_t - \boldsymbol{\varepsilon} \quad \text{（一维记号即 } x^{(1)} - x^{(0)}\text{）}
 $$
 
-3. **训练损失函数（$\pi_0$ Sec. III 原式）**：每次训练随机抽一条示教 $(\mathbf{o}_t, \mathbf{A}_t)$、随机采一份噪声 $\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, I)$、随机采一个流时刻 $\tau \in [0, 1]$（$\pi_0$ 与 SmolVLA 均采用强调低 $\tau$ 高噪声区的 Beta 分布采样 $\tau$，对 $\tau$ 取期望），构造 $\mathbf{A}_t^\tau$ 后最小化预测速度与目标速度的均方误差：
+3. **训练损失函数（$\pi_0$ Sec. IV 原式）**：每次训练随机抽一条示教 $(\mathbf{o}_t, \mathbf{A}_t)$、随机采一份噪声 $\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, I)$、随机采一个流时刻 $\tau \in [0, 1]$（$\pi_0$ 与 SmolVLA 均采用强调低 $\tau$ 高噪声区的 Beta 分布采样 $\tau$，对 $\tau$ 取期望），构造 $\mathbf{A}_t^\tau$ 后最小化预测速度与目标速度的均方误差：
 
 $$
 \mathcal{L}^{\tau}(\theta) = \mathbb{E}_{\tau,\; p(\mathbf{A}_t \mid \mathbf{o}_t),\; q(\mathbf{A}_t^\tau \mid \mathbf{A}_t)} \left[ \left\| \mathbf{v}_\theta(\mathbf{A}_t^\tau, \tau, \mathbf{o}_t) - \mathbf{u}(\mathbf{A}_t^\tau \mid \mathbf{A}_t) \right\|_2^2 \right]
@@ -67,7 +67,7 @@ $$
 
 训练完成后，模型已学会连续速度场 $\frac{d\mathbf{A}_t^\tau}{d\tau} = \mathbf{v}_\theta(\mathbf{A}_t^\tau, \tau, \mathbf{o}_t)$。推理时给定实时观测 $\mathbf{o}_t$：
 - 第 0 步：随机采样一个纯噪声起点 $\mathbf{A}_t^{0} \sim \mathcal{N}(\mathbf{0}, I)$；
-- 将 $[0, 1]$ 等分成 $N_{\text{ode}}$ 步（$\pi_0$ 与 SmolVLA 默认仅需 **$N_{\text{ode}} = 10$ 步**，步长 $\delta_{\text{step}} = 0.1$），重复执行前向欧拉迭代（$\pi_0$ Sec. III 原式）：
+- 将 $[0, 1]$ 等分成 $N_{\text{ode}}$ 步（$\pi_0$ 与 SmolVLA 默认仅需 **$N_{\text{ode}} = 10$ 步**，步长 $\delta_{\text{step}} = 0.1$），重复执行前向欧拉迭代（$\pi_0$ Sec. IV 原式）：
 
 $$
 \mathbf{A}_t^{\tau + \delta_{\text{step}}} = \mathbf{A}_t^\tau + \delta_{\text{step}}\,\mathbf{v}_\theta(\mathbf{A}_t^\tau, \tau, \mathbf{o}_t)
@@ -76,7 +76,7 @@ $$
 走完 10 步到达 $\tau = 1$ 时，$\mathbf{A}_t^1$ 就是直接可下发给机器人的干净连续动作块！因为路径被拉直成了近似直线，10 步欧拉误差就已经极小，而且观测前缀 $\mathbf{o}_t$ 在 VLM 中算出的注意力键值缓存（**KV-Cache**，把图像和指令特征只算 1 次存起来反复查表）只需计算 **1 次**，10 步去噪只需反复跑轻量的**动作专家（Action Expert）**！
 
 > **核对原论文与源码抓到的极重要符号细节（防写代码掉坑！）**：
-> - **`π0`（arXiv:2410.24164, Sec. III）**：插值 $\mathbf{A}_t^\tau = \tau \mathbf{A}_t + (1-\tau)\boldsymbol{\varepsilon}$（$\tau=0$ 为噪声，$\tau=1$ 为动作），求导得目标速度 $\mathbf{u} = \mathbf{A}_t - \boldsymbol{\varepsilon}$，推理沿 $\tau = 0 \to 1$ 以正步长 $+\delta_{\text{step}}$ 积分；
+> - **`π0`（arXiv:2410.24164, Sec. IV）**：插值 $\mathbf{A}_t^\tau = \tau \mathbf{A}_t + (1-\tau)\boldsymbol{\varepsilon}$（$\tau=0$ 为噪声，$\tau=1$ 为动作），求导得目标速度 $\mathbf{u} = \mathbf{A}_t - \boldsymbol{\varepsilon}$，推理沿 $\tau = 0 \to 1$ 以正步长 $+\delta_{\text{step}}$ 积分；
 > - **`SmolVLA` 的 `lerobot` 官方源码（`modeling_smolvla.py`）**：采用相反时间箭头——插值写为 **$\mathbf{A}_t^\tau = \tau \boldsymbol{\varepsilon} + (1-\tau)\mathbf{A}_t$**（此时 $\tau=1$ 才是噪声 $\boldsymbol{\varepsilon}$，$\tau=0$ 才是干净动作 $\mathbf{A}_t$），对 $\tau$ 求导恰好得 **$\mathbf{u} = \boldsymbol{\varepsilon} - \mathbf{A}_t$**，推理时沿 $\tau = 1 \to 0$ 以负步长 $-\delta_{\text{step}}$ 积分，负负得正回到动作 $\mathbf{A}_t$！（特别提醒：`SmolVLA` arXiv v1 论文 Sec. 3.1 文字印刷中把插值式误沿用了 $\pi_0$ 的 $\tau\mathbf{A}_t + (1-\tau)\boldsymbol{\varepsilon}$，同时却配了源码的 $\mathbf{u} = \boldsymbol{\varepsilon} - \mathbf{A}_t$；自己写代码复现时务必保持“插值式、导数符号、积分方向”三者严格配套，千万别混用！）
 
 ### 5.3 一段话说清：Diffusion Policy（扩散策略）与 Flow Matching 的关系
@@ -138,7 +138,7 @@ $$
 
 ## 9. 和本项目 / 论文的关系
 
-> 📌 **【已核实的事实】** [SmolVLA](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2506.01844) [代码](https://github.com/huggingface/lerobot)（Sec. 3.1）、[π0](../18-literature-database.md)（2024）[原文](https://arxiv.org/abs/2410.24164)（Sec. III）、[GR00T N1](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2503.14734)、[ForceVLA](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2505.22159) [代码](https://github.com/ft-robotic/ForceVLA)、[ForceVLA2](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2603.15169)、[FM-VLA](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2607.18231) 与 [ForceFlow](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2605.11048) [代码](https://github.com/JokerESC/ForceFlow) 全部采用 Flow Matching 作为连续动作块生成器；[Diffusion Policy](../18-literature-database.md)（2023）[原文](https://arxiv.org/abs/2303.04137) 与 [Reactive Diffusion Policy / RDP](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2503.02881) 采用 DDPM/DDIM 扩散策略；[FlowPolicy](../18-literature-database.md)（2025）[原文](https://doi.org/10.1609/aaai.v39i14.33617)（AAAI）通过一致性流匹配实现 1 步 7× 加速；[HapticVLA](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2603.15257) [代码](https://github.com/huggingface/lerobot) 在 SmolVLA 上用触觉安全奖励加权 Flow Matching 损失。
+> 📌 **【已核实的事实】** [SmolVLA](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2506.01844) [代码](https://github.com/huggingface/lerobot)（Sec. 3.1）、[π0](../18-literature-database.md)（2024）[原文](https://arxiv.org/abs/2410.24164)（Sec. IV）、[GR00T N1](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2503.14734)、[ForceVLA](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2505.22159) [代码](https://github.com/ft-robotic/ForceVLA)、[ForceVLA2](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2603.15169)、[FM-VLA](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2607.18231) 与 [ForceFlow](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2605.11048) [代码](https://github.com/JokerESC/ForceFlow) 全部采用 Flow Matching 作为连续动作块生成器；[Diffusion Policy](../18-literature-database.md)（2023）[原文](https://arxiv.org/abs/2303.04137) 与 [Reactive Diffusion Policy / RDP](../18-literature-database.md)（2025）[原文](https://arxiv.org/abs/2503.02881) 采用 DDPM/DDIM 扩散策略；[FlowPolicy](../18-literature-database.md)（2025）[原文](https://doi.org/10.1609/aaai.v39i14.33617)（AAAI）通过一致性流匹配实现 1 步 7× 加速；[HapticVLA](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2603.15257) [代码](https://github.com/huggingface/lerobot) 在 SmolVLA 上用触觉安全奖励加权 Flow Matching 损失。
 
 > 🧭 **【Gemini 的判断】** Flow Matching 天生具备一项极具潜力的特性：**从不同初始高斯噪声 $\boldsymbol{\varepsilon}^{(1)},\dots,\boldsymbol{\varepsilon}^{(M)}$ 出发，可以在毫秒级并行采样出 $M$ 条不同的合法候选动作块**。在候选故事线 A（见 [13 候选方向（讨论中）](../13-candidate-directions.md)，讨论中）里，借鉴 [Visual Predicted Force](../18-literature-database.md)（2026）[原文](https://arxiv.org/abs/2610.04741) [代码](https://visual-force.github.io/) 的思路，利用显式形变估计 $\hat{z}_t$ 在推理期对多条 Flow Matching 候选动作块做形变安全筛选，正是让 $z_t$ 因果主导安全决策的关键机制之一。
 

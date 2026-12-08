@@ -2,7 +2,7 @@
 
 **一句话结论：本页统一全书 B 部分第 1–12 章出现的全部核心数学与物理符号（共 48 条），逐条标明含义、张量形状或物理单位及首次出现章节，防止跨学科符号串台。**
 
-> 📌 **【已核实的事实】** 全书严格执行以下四项防混淆记号约定：① 真实机器人物理时间步一律写作**下标 $t$**（如 $a_t, F_t, \mathbf{A}_t$），Flow Matching 虚拟去噪时间一律写作**上标或括号参数 $\tau \in [0, 1]$**（如 $\mathbf{A}_t^\tau, x^{(\tau)}$，与 $\pi_0$ 原文一致），机械臂关节力矩写作 $\tau_{\text{joint}}$（第 2 章简记为 $\tau$）；② 物理量一律采用国际单位制 SI（米 $\text{m}$、牛顿 $\text{N}$、帕斯卡 $\text{Pa}$、弧度 $\text{rad}$、秒 $\text{s}$），手算与图表展示挠度时换算为毫米 $\text{mm}$；③ 四元数默认标量在前 $[q_w, q_x, q_y, q_z]^\top$；④ **跨章字母复用提醒**：受各学科通行惯例影响，字母 $x$ 在第 3 章指末端位置、第 4–6 章指沿梁坐标、第 7 章带下标 $x_i$ 指第 $i$ 帧压入位移、第 9 章带上标 $x^{(\tau)}$ 指 1D 玩具动作；字母 $q$ 在第 1 章指四元数、第 4 章指分布载荷 $q(x)$、第 5 章指模态坐标 $q_i(t)$、第 9 章指路径条件分布 $q(\mathbf{A}_t^\tau\mid\mathbf{A}_t)$；曲率半径已专门改记 $R_\kappa$ 以避开材料密度 $\rho$，高斯噪声改记 $\boldsymbol{\varepsilon}$ 以避开第 8 章出错率 $\epsilon$。
+> 📌 **【已核实的事实】** 全书严格执行以下四项防混淆记号约定：① 真实机器人物理时间步一律写作**下标 $t$**（如 $a_t, F_t, \mathbf{A}_t$），Flow Matching 虚拟去噪时间一律写作**上标或括号参数 $\tau \in [0, 1]$**（如 $\mathbf{A}_t^\tau, x^{(\tau)}$，与 $\pi_0$ 原文一致），机械臂关节力矩写作 $\tau_{\text{joint}}$（第 2 章简记为 $\tau$）；② 物理量一律采用国际单位制 SI（米 $\text{m}$、牛顿 $\text{N}$、帕斯卡 $\text{Pa}$、弧度 $\text{rad}$、秒 $\text{s}$），手算与图表展示挠度时换算为毫米 $\text{mm}$；③ 四元数默认标量在前 $[q_w, q_x, q_y, q_z]^\top$；④ **跨章字母复用提醒**：受各学科通行惯例影响，字母 $x$ 在第 3 章指末端位置、第 4–6 章指沿梁坐标、第 7 章带下标 $x_i$ 指第 $i$ 帧压入位移、第 9 章带上标 $x^{(\tau)}$ 指 1D 玩具动作；字母 $q$ 在第 1 章指四元数、第 4 章指分布载荷 $q(x)$、第 5 章指模态坐标 $q_i(t)$、第 9 章指路径条件分布 $q(\mathbf{A}_t^\tau\mid\mathbf{A}_t)$；字母 $\theta$ 在第 2 章指机械臂关节角、在第 8–9 章作下标指神经网络可训练权重（$\pi_\theta, \mathbf{v}_\theta$）；曲率半径已专门改记 $R_\kappa$ 以避开材料密度 $\rho$，高斯噪声改记 $\boldsymbol{\varepsilon}$ 以避开第 8 章出错率 $\epsilon$。
 
 ---
 
@@ -16,7 +16,7 @@
 | $p_{B,T}$ | $\{T\}$ 原点在 $\{B\}$ 系下的平移位置向量 | $\mathbb{R}^3$，$\text{m}$ | [B01 位姿与坐标变换](ch01-pose-transforms.md) |
 | $T_{B,T}$ | 从 $\{T\}$ 到 $\{B\}$ 的齐次变换矩阵（$T \in SE(3)$） | $\mathbb{R}^{4\times 4}$ | [B01 位姿与坐标变换](ch01-pose-transforms.md) |
 | $q = [q_w, q_x, q_y, q_z]^\top$ | 单位四元数（标量在前，$\|q\|_2 = 1$） | $\mathbb{R}^4$，无量纲 | [B01 位姿与坐标变换](ch01-pose-transforms.md) |
-| $a_t$ | 机器人第 $t$ 步单步笛卡尔位姿动作（3 位置 + 4 四元数） | $\mathbb{R}^7$ | [B01 位姿与坐标变换](ch01-pose-transforms.md) |
+| $a_t$ | 机器人第 $t$ 步单步笛卡尔位姿动作（3 位置 + 4 四元数；不含夹爪，实际 VLA 常附带 +1 维夹爪宽度） | $\mathbb{R}^7$ | [B01 位姿与坐标变换](ch01-pose-transforms.md) |
 | $f,\; m$ | 三维接触力向量与三维力矩向量（$m = r \times f$） | $\mathbb{R}^3$，$\text{N}$ 与 $\text{N}\cdot\text{m}$ | [B02 力、力矩与六维力传感器](ch02-wrench-ft-sensor.md) |
 | $F = [f; m]$ | 六维力旋量（Wrench） | $\mathbb{R}^6$ | [B02 力、力矩与六维力传感器](ch02-wrench-ft-sensor.md) |
 | $[r]_\times$ | 三维向量 $r$ 对应的反对称叉乘矩阵 | $\mathbb{R}^{3\times 3}$，$\text{m}$ | [B02 力、力矩与六维力传感器](ch02-wrench-ft-sensor.md) |
@@ -61,7 +61,7 @@
 | $o_t,\; \mathbf{o}_t$ | 第 $t$ 步原始多模态观测（RGB+语言+状态+力）及 VLM 编码特征 | 多模态字典 / 特征张量 | [B08 模仿学习](ch08-imitation-learning.md) / [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) |
 | $\pi_\theta,\; \mathcal{L}_{\text{BC}}$ | 参数为 $\theta$ 的策略网络与行为克隆训练损失 | 神经网络 / 标量 | [B08 模仿学习](ch08-imitation-learning.md) |
 | $T,\; \epsilon,\; H$ | 回合总步数、专家分布下单步出错率、动作块预测长度（Chunk Size） | 整数 / 标量 / 整数 | [B08 模仿学习](ch08-imitation-learning.md) |
-| $\mathbf{A}_t,\; \mathbf{A}_t^\tau,\; x^{(\tau)}$ | 未来 $H$ 步目标干净动作块与流时刻 $\tau$ 处的带噪动作（1D 玩具记 $x^{(\tau)}$） | $\mathbb{R}^{H\times d_a}$ / 标量 | [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) |
+| $\mathbf{A}_t,\; \mathbf{A}_t^\tau,\; x^{(\tau)}$ | 未来 $H$ 步目标干净动作块与流时刻 $\tau$ 处的带噪动作（$d_a$ 为单步动作维度；1D 玩具记 $x^{(\tau)}$） | $\mathbb{R}^{H\times d_a}$ / 标量 | [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) |
 | $\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, I)$ | Flow Matching 起始标准高斯噪声（区别于第 8 章单步出错率 $\epsilon$） | 同 $\mathbf{A}_t$ 形状 | [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) |
 | $\tau \in [0, 1],\; \delta_{\text{step}}$ | Flow Matching 虚拟生成时间与前向欧拉积分步长（默认 $0.1$） | 标量，无量纲 | [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) |
 | $\mathbf{v}_\theta,\; \mathbf{u}$ | 神经网络预测速度场与线性插值条件目标速度场（$\mathbf{A}_t - \boldsymbol{\varepsilon}$） | 同 $\mathbf{A}_t$ 形状 | [B09 扩散策略与 Flow Matching](ch09-diffusion-flow-matching.md) |

@@ -7,9 +7,9 @@
 - **缺失内容**：这些论文正文中的具体薄壁构件尺寸、残余应力定量数值、FEM 代理误差指标及实验平台详细型号在 `literature/` 中均标记为“未核实”。
 - **后续补齐方式**：第 3、4 批由项目所有者通过机构权限下载 PDF 后补齐精读与具体数字。
 
-## 2. 论文开放许可证与 PDF 文件大小尚未记录
-- **现状**：`literature/papers.csv` 当前包含任务 01 要求的 8 个核心汇总字段，尚未逐篇记录开源许可证（CC-BY / arXiv non-exclusive / 出版社版权）与 PDF 实际体积（是否超过 5 MB 需存 Google 云端硬盘）。
-- **后续补齐方式**：第 3 批在编写 `scripts/fetch_papers.py` 并抓取原文 PDF 时自动采集并补齐 `PDF`、`许可证`、`精读层级`、`存放位置` 四列。
+## 2. 论文开放许可证与 PDF 文件大小核实状态（A 层已补齐，B/C 层留待第 4 批）
+- **现状（第 3 批更新）**：`literature/papers.csv` 已新增 `PDF`、`许可证`、`精读层级`、`存放位置` 四列，并已逐篇核实全部 **21 篇 A 层核心论文**的官方版本号、开源协议（CC BY 4.0 / arXiv non-exclusive / RSS Open Access / Elsevier 订阅）、精确体积与 5 MB 分流存放位置（5 篇 $\le 5\text{ MB}$ 英文 PDF + 20 篇中文 PDF 存 Notion 附件；15 篇 $> 5\text{ MB}$ 英文 PDF 存受限 Google 云端硬盘；1 篇付费论文 `Guo et al. 2023` 标 `需机构访问` / `仅官方链接`）。
+- **剩余缺口**：B 层（30 篇）与 C 层（103 篇）的具体许可证协议与 PDF 体积留待第 4 批抓取时逐篇核实补齐。
 
 ## 3. 仿真器 `Genesis` 未单独入库 `papers.csv`
 - **现状**：`literature/05-deformable-simulation.md` 第一节横向对比表列入了开源 GPU 多物理引擎 `Genesis`（`Genesis-Embodied-AI/Genesis`，其特性对比引自 `FLASH` Table I），但 `Genesis` 没有对应的独立论文条目写入 `papers.csv`。
@@ -25,3 +25,7 @@
 
 ## 6. 关于 C3 备注中 `π0` 是否入库的核查说明
 - **核查结果**：任务书 C3 提到“$\pi_0$ 若不在文献库里，在 `notion/gaps.md` 登记并按 C 层格式补一条”。经核查，`$\pi_0$`（2024，`arXiv:2410.24164`，RSS 2025）**已完整收录于 `literature/01-vla-foundations.md` 与 `literature/papers.csv`（核对深度：全文）**，且已归入 `18 文献库` 的 **A 层核心精读**，全部 21 篇 A 层候选均在现有 154 篇文献库内，无缺失。
+
+## 7. 第 3 批 A 层全文精读中发现的原论文缺口与官方代码缺失
+- **付费论文（1 篇）**：`Guo et al. Aeronautical Thin-Walled Assembly`（RCIM 2023，`https://doi.org/10.1016/j.rcim.2022.102473`）位于 Elsevier 付费墙后，按规定不绕过付费墙，目前仅基于已核验元数据与公开摘要撰写精读笔记（[2023-Guo-ThinWalled.md](export/papers/2023-Guo-ThinWalled.md)），待项目所有者通过机构权限下载 PDF 后再补齐中文全文与逐节定量数字。
+- **未公开源码的 A 层论文**：`VIRDO++`（2022，仅项目页无 GitHub）、`TA-VLA`（2025，论文仅列项目页，源码仓库未在论文正文给出）、`ForceVLA2`（2026，预印本阶段未见完整代码库）等均在对应精读笔记中如实标明“未公开 / 未核实”，并在审稿人局限节记录了各论文原文中核出的具体公式/表格印刷笔误（例如 `SmolVLA` v1 Sec. 3.1 插值与速度场符号差、`Delicate Snap-Fit` 式 (9) 刚度衰减符号写反、`ForceVLA2` Sec. 6 均值笔误、`TA-VLA` 表 2/4 与表 5 基线数字差、`VIRDO++` Eq. (2) 前 $\Phi_o$ 笔误与表 3/正文 16.66 vs 16.19 差异）。
